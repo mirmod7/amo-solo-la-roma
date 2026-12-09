@@ -1,0 +1,13 @@
+{
+  "appId": "com.amitaly.amosololaroma",
+  "appName": "Amo solo la Roma",
+  "webDir": "www",
+  "backgroundColor": "#a8322d",
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "LocalNotifications": {
+      "iconColor": "#a8322d"
+    }
+  },
+  "ios": { "contentInset": "never" }
+}

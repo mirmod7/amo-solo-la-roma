@@ -1,0 +1,27 @@
+{
+  "name": "amo-solo-la-roma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Amo solo la Roma - app non ufficiale per tifosi (EMME SRL)",
+  "scripts": {
+    "fonts": "node scripts/copy-fonts.mjs",
+    "setup": "npm run fonts && npx cap add ios && npx cap add android && npx capacitor-assets generate --iconBackgroundColor '#a8322d' --splashBackgroundColor '#a8322d' && npx cap sync",
+    "sync": "npm run fonts && npx cap sync",
+    "ios": "npx cap open ios",
+    "android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@fontsource/barlow": "^5.2.0",
+    "@fontsource/oswald": "^5.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}

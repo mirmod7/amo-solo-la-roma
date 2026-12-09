@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8322d">
+<title>Amo solo la Roma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="pbar" id="pbar" hidden>
+  <button id="bk" type="button" aria-label="Torna indietro">← Indietro</button>
+  <b id="ptitle"></b>
+  <button id="cx" type="button" aria-label="Chiudi e torna alla home">✕</button>
+</div>
+
+<div id="home">
+<header class="top">
+  <div class="wrap brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="12" y="10" width="4" height="84" rx="2" fill="#2b0f0d"/>
+      <circle cx="14" cy="9" r="4" fill="#f28c1e"/>
+      <path d="M16 14 C36 8 52 22 72 16 C80 14 86 13 92 14 L92 44 C86 43 80 44 72 46 C52 52 36 38 16 44 Z" fill="#a8322d"/>
+      <path d="M16 44 C36 38 52 52 72 46 C80 44 86 43 92 44 L92 74 C86 73 80 74 72 76 C52 82 36 68 16 74 Z" fill="#f28c1e"/>
+      <path d="M16 14 C36 8 52 22 72 16 C80 14 86 13 92 14 L92 74 C86 73 80 74 72 76 C52 82 36 68 16 74 Z" fill="none" stroke="#6e1a17" stroke-width="2"/>
+      <text x="54" y="35" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="13" fill="#fff" transform="rotate(-3 54 35)">AMO SOLO</text>
+      <text x="54" y="63" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="13" fill="#6e1a17" transform="rotate(3 54 63)">LA ROMA</text>
+    </svg>
+    <div>
+      <h1>Amo solo <span>la Roma</span></h1>
+      <p class="slogan">Non c’è altro amore al di fuori di te</p>
+      <p>Tutte le partite · orari · dove vederle</p>
+    </div>
+  </div>
+  <div class="wrap acts">
+    <button class="btn" type="button" data-go="promemoria">🔔 Avvisami prima delle partite</button>
+  </div>
+</header>
+
+<section class="wrap next" aria-label="Prossima partita">
+  <div class="tk" id="tk"><div class="main"><div class="lab">Prossima partita</div><h2>Caricamento…</h2></div><div class="stub"></div></div>
+</section>
+
+<section class="wrap" id="after" style="margin-top:18px" hidden>
+  <h3 style="font:600 15px Barlow,sans-serif;color:var(--mute);margin:0 0 8px">Partita successiva</h3>
+  <div id="after-c"></div>
+</section>
+
+<section class="wrap res">
+  <h3>Ultimi risultati</h3>
+  <div class="rrow" id="res"></div>
+</section>
+
+<nav class="wrap tiles" id="tiles" aria-label="Sezioni">
+  <button class="tile" data-go="calendario"><span class="ti">📅</span><span class="tn">Calendario</span><span class="ts" id="t-cal">Tutte le partite, orari e TV</span></button>
+  <button class="tile" data-go="stats"><span class="ti">🏆</span><span class="tn">Classifiche</span><span class="ts" id="t-cl">Serie A e Champions</span></button>
+  <button class="tile" data-go="risultati"><span class="ti">⚽</span><span class="tn">Risultati</span><span class="ts" id="t-res">Tutta la stagione</span></button>
+  <button class="tile" data-go="rosa"><span class="ti">👕</span><span class="tn">Rosa</span><span class="ts">Gol e assist dei giocatori</span></button>
+  <button class="tile" data-go="news"><span class="ti">📰</span><span class="tn">Notizie</span><span class="ts">Ultimi titoli giallorossi</span></button>
+  <button class="tile" data-go="stadio"><span class="ti">🏟</span><span class="tn">Allo stadio</span><span class="ts">Mezzi, parcheggi, ingresso</span></button>
+  <button class="tile" data-go="promemoria"><span class="ti">🔔</span><span class="tn">Promemoria</span><span class="ts" id="t-rem">Notifica prima di ogni partita</span></button>
+  <button class="tile" data-go="infoapp"><span class="ti">ℹ️</span><span class="tn">Info</span><span class="ts">App non ufficiale · privacy</span></button>
+</nav>
+<p class="upd" id="upd"></p>
+<p class="foot">App non ufficiale, realizzata da tifosi. Non è affiliata né approvata da A.S. Roma S.p.A. <button type="button" data-go="infoapp">Info</button></p>
+</div>
+
+<div class="page" id="calendario" data-t="Calendario" hidden>
+  <section class="wrap blk" style="padding-bottom:0"><h2>Calendario</h2><p class="sub">Tutte le partite in programma, con orari e canali TV.</p></section>
+  <nav class="wrap flt" id="flt" aria-label="Filtri">
+    <button data-f="all" aria-pressed="true">Tutte</button>
+    <button data-f="SA" aria-pressed="false">Serie A</button>
+    <button data-f="UCL" aria-pressed="false">Champions</button>
+    <button data-f="CI" aria-pressed="false">Coppa Italia</button>
+    <button data-f="H" aria-pressed="false">In casa</button>
+  </nav>
+  <section class="wrap list">
+    <div id="list"></div>
+    <p class="note" id="alert"></p>
+    <p class="note" id="calnote"></p>
+  </section>
+</div>
+
+<section class="wrap blk page" id="stats" data-t="Classifiche" hidden>
+  <h2>Classifiche</h2>
+  <p class="sub" id="statsnote"></p>
+  <div class="seg" id="sc"><button data-v="SA" aria-pressed="true">Serie A</button><button data-v="UCL" aria-pressed="false">Champions League</button></div>
+  <div class="seg s2" id="sk"><button data-v="cl" aria-pressed="true">Classifica</button><button data-v="gol" aria-pressed="false">Marcatori</button><button data-v="ass" aria-pressed="false">Assist</button></div>
+  <div class="scroll" id="st"></div>
+  <div id="sl"></div>
+</section>
+
+<section class="wrap blk page" id="risultati" data-t="Risultati" hidden>
+  <h2>Risultati stagione</h2>
+  <p class="sub">Tutte le partite giocate dalla Roma nel 2026/27, dalla più recente.</p>
+  <div class="seg" id="rf"><button data-v="all" aria-pressed="true">Tutte</button><button data-v="SA" aria-pressed="false">Serie A</button><button data-v="UCL" aria-pressed="false">Champions</button></div>
+  <div class="rl" id="rl"></div>
+</section>
+
+<section class="wrap blk page" id="rosa" data-t="La rosa" hidden>
+  <h2>La rosa</h2>
+  <p class="sub">Numero di maglia, gol e assist in Serie A 2026/27.</p>
+  <div class="seg" id="pf"><button data-v="all" aria-pressed="true">Tutti</button><button data-v="GK" aria-pressed="false">Portieri</button><button data-v="DF" aria-pressed="false">Difensori</button><button data-v="MF" aria-pressed="false">Centrocampisti</button><button data-v="FW" aria-pressed="false">Attaccanti</button></div>
+  <div class="sq" id="sq"></div>
+</section>
+
+<section class="wrap blk page" id="stadio" data-t="Allo stadio" hidden>
+  <h2>Allo stadio</h2>
+  <p class="sub">Stadio Olimpico, Viale dei Gladiatori, Foro Italico.</p>
+  <div class="info"><h3>Con i mezzi</h3><ul>
+    <li>Metro A fino a Flaminio, poi tram 2 fino al capolinea Piazza Mancini.</li>
+    <li>Metro A fino a Ottaviano, poi bus 32 fino a Piazzale della Farnesina.</li>
+    <li>Metro A fino a Lepanto, poi bus 280.</li>
+    <li>Nei giorni di partita alcune linee vengono potenziate: controlla Roma Mobilità prima di partire.</li></ul></div>
+  <div class="info"><h3>In auto e parcheggi</h3><ul>
+    <li>Dal Grande Raccordo Anulare, uscite Flaminia, Cassia o Salaria.</li>
+    <li>Parcheggi vicino alla Curva Sud e alla Curva Nord, segnalati il giorno della partita.</li>
+    <li>In alternativa: lascia l'auto vicino a una fermata della metro A e prosegui con i mezzi.</li></ul></div>
+  <div class="info"><h3>Ingresso</h3><ul>
+    <li>Il biglietto è nominativo: porta un documento d'identità.</li>
+    <li>Arriva con anticipo: ai varchi ci sono i controlli.</li></ul>
+    <div class="lv" style="margin-top:10px"><a class="cal" href="https://www.asroma.com/it/biglietti" target="_blank" rel="noopener">Biglietteria ufficiale</a><a class="cal" href="https://romamobilita.it" target="_blank" rel="noopener">Roma Mobilità</a></div></div>
+</section>
+
+<section class="news page" id="news" data-t="Notizie" hidden>
+  <div class="wrap">
+    <h2>Notizie giallorosse</h2>
+    <p class="sub" id="newsnote">Ultimi titoli dai siti giallorossi. Tocca un titolo per leggerlo sul sito della testata.</p>
+    <div class="ntabs" id="ntabs">
+      <button data-s="all" aria-pressed="true">Tutte</button>
+      <button data-s="ASR" aria-pressed="false">Sito del club</button>
+      <button data-s="ROM" aria-pressed="false">Il Romanista</button>
+      <button data-s="FR" aria-pressed="false">Forza Roma</button>
+      <button data-s="CDS" aria-pressed="false">Corriere dello Sport</button>
+    </div>
+    <div id="nl"></div>
+    <div class="srcs">
+      <a class="btn" href="https://www.ilromanista.eu/" target="_blank" rel="noopener">Il Romanista</a>
+      <a class="btn" href="https://www.forzaroma.info/" target="_blank" rel="noopener">Forza Roma</a>
+      <a class="btn" href="https://www.corrieredellosport.it/calcio/serie-a/roma" target="_blank" rel="noopener">Corriere dello Sport</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap blk page" id="promemoria" data-t="Promemoria" hidden>
+  <h2>Promemoria</h2>
+  <p class="sub">Ricevi una notifica prima di ogni partita della Roma, con l'orario e il canale TV.</p>
+  <label class="sw"><span><b>Avvisami prima delle partite</b><small id="remstate">Disattivato</small></span><input type="checkbox" class="tg" id="remon"></label>
+  <div class="sw"><span><b>Quanto prima</b><small>Scegli quando ricevere l'avviso</small></span>
+    <select class="sel" id="remlead">
+      <option value="15">15 minuti prima</option>
+      <option value="60" selected>1 ora prima</option>
+      <option value="180">3 ore prima</option>
+      <option value="1440">Il giorno prima</option>
+    </select></div>
+  <label class="sw"><span><b>Solo partite in casa</b><small>Utile se vai allo stadio</small></span><input type="checkbox" class="tg" id="remhome"></label>
+  <p class="note" id="remmsg" role="status"></p>
+  <p class="note">Le partite con orario ancora da definire ricevono il promemoria appena la Lega fissa l'orario e l'app si aggiorna.</p>
+</section>
+
+<section class="wrap blk page" id="infoapp" data-t="Info" hidden>
+  <h2>Info</h2>
+  <div class="info"><h3>App non ufficiale</h3>
+    <p>“Amo solo la Roma” è un'app gratuita realizzata da tifosi. Non è affiliata, sponsorizzata né approvata da A.S. Roma S.p.A. Nomi di squadre e competizioni sono usati solo per indicare le partite.</p>
+    <p>Orari e canali TV possono cambiare: controlla sempre le fonti ufficiali a ridosso della partita. Le notizie aprono i siti delle testate, che restano titolari dei contenuti.</p></div>
+  <div class="info"><h3>Privacy</h3>
+    <p>L'app non richiede registrazione e non raccoglie dati personali. Non usa pubblicità né strumenti di tracciamento. Le tue preferenze (filtri e promemoria) restano solo sul tuo telefono.</p>
+    <p>Per aggiornare calendario e notizie l'app scarica un file dati pubblico, senza inviare informazioni su di te.</p></div>
+  <div class="info"><h3>Contatti</h3>
+    <p>EMME SRL · Viale Gianluigi Bonelli 40, 00127 Roma · P.IVA 15027621000</p>
+    <p><a class="cal" href="mailto:mirko.ottolini@amitaly.com">mirko.ottolini@amitaly.com</a></p></div>
+  <p class="note" id="ver"></p>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
