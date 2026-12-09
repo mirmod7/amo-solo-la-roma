@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amo solo la Roma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: curva, tifo, orgoglio — caldo e diretto
+   IDEA: il programma partita della domenica, come un biglietto d'ingresso
+   PICTURE: lupetto originale stilizzato + prossima partita con countdown
+   COLOUR and TYPE: rosso pompeiano dominante, arancione accento; Oswald + Barlow
+   LAYOUT: testata rossa, biglietto prossima partita, filtri, lista con orari a sbalzo */
+:root{color-scheme:light dark;--red:#a8322d;--deep:#6e1a17;--or:#f28c1e;--bg:light-dark(#fff6ef,#1a0b0a);--card:light-dark(#fff,#2a1311);--ink:light-dark(#2b0f0d,#fbe9df);--mute:light-dark(#86534c,#d7a99d);--line:light-dark(#f0d9cc,#432019)}
+@media (prefers-color-scheme:dark){html body .top{background:linear-gradient(160deg,#7a211d,#2a0b09)}}
+:root[data-theme=dark] body .top{background:linear-gradient(160deg,#7a211d,#2a0b09)}
+:root[data-theme=light] body .top{background:linear-gradient(160deg,var(--red),var(--deep))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.d{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.pbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px max(4vw,16px);background:var(--deep);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pbar button{min-height:44px;border-radius:99px;border:2px solid #ffd9bf;background:transparent;color:#fff;font-weight:700;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+.pbar #cx{width:44px;padding:0;justify-content:center;font-size:20px;border-color:transparent;background:rgba(255,255,255,.12)}
+.pbar b{flex:1;font:700 20px Oswald,sans-serif;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page{animation:pin .28s ease-out}
+#home.back{animation:hin .28s ease-out}
+@keyframes pin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes hin{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:26px auto 40px}
+.tile{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);min-height:104px;box-shadow:0 4px 12px light-dark(rgba(110,26,23,.08),rgba(0,0,0,.3));transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile .ti{font-size:24px;line-height:1}
+.tile .tn{font:700 20px Oswald,sans-serif;text-transform:uppercase;color:var(--red)}
+.tile .ts{font-size:13px;color:var(--mute)}
+.tile .ar{margin-left:auto;color:var(--or);font-weight:700}
+</style>
+<div class="pbar" id="pbar" hidden>
+  <button id="bk" type="button" aria-label="Torna indietro">← Indietro</button>
+  <b id="ptitle"></b>
+  <button id="cx" type="button" aria-label="Chiudi e torna alla home">✕</button>
+</div>
+<div id="home">
+
+<style>
+.top{background:linear-gradient(160deg,var(--red),var(--deep));color:#fff;padding:22px 0 84px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:76px;height:76px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.brand h1{font-size:clamp(30px,7vw,44px);text-transform:uppercase;letter-spacing:.01em}
+.brand h1 span{color:var(--or)}
+.brand p{margin:2px 0 0;color:#ffd9bf;font-size:15px}
+.brand p.slogan{margin:4px 0 2px;color:#fff;font:italic 600 clamp(16px,4vw,19px)/1.25 Barlow,sans-serif}
+</style>
+<header class="top">
+  <div class="wrap brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+<rect x="12" y="10" width="4" height="84" rx="2" fill="#2b0f0d"/>
+<circle cx="14" cy="9" r="4" fill="#f28c1e"/>
+<path d="M16 14 C36 8 52 22 72 16 C80 14 86 13 92 14 L92 44 C86 43 80 44 72 46 C52 52 36 38 16 44 Z" fill="#a8322d"/>
+<path d="M16 44 C36 38 52 52 72 46 C80 44 86 43 92 44 L92 74 C86 73 80 74 72 76 C52 82 36 68 16 74 Z" fill="#f28c1e"/>
+<path d="M16 14 C36 8 52 22 72 16 C80 14 86 13 92 14 L92 74 C86 73 80 74 72 76 C52 82 36 68 16 74 Z" fill="none" stroke="#6e1a17" stroke-width="2"/>
+<text x="54" y="35" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="13" fill="#fff" transform="rotate(-3 54 35)">AMO SOLO</text>
+<text x="54" y="63" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="13" fill="#6e1a17" transform="rotate(3 54 63)">LA ROMA</text>
+</svg>
+    <div>
+      <h1>Amo solo <span>la Roma</span></h1>
+      <p class="slogan">Non c’è altro amore al di fuori di te</p>
+      <p>Tutte le partite · orari · dove vederle</p>
+    </div>
+  </div>
+  <div class="wrap acts">
+    <a class="btn" href="https://www.asroma.com/it/biglietti" target="_blank" rel="noopener">🎟 Compra i biglietti</a>
+  </div>
+</header>
+<style>
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--or);color:#2b0f0d;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffd9bf}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cal{font-size:13px;font-weight:700;color:var(--ink);background:transparent;text-decoration:none;border:2px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap;min-height:30px;cursor:pointer}
+.allcal{margin-top:14px}
+.tix{font-size:13px;font-weight:700;color:var(--red);text-decoration:none;border:2px solid var(--red);border-radius:99px;padding:2px 10px;white-space:nowrap}
+</style>
+
+<style>
+.next{margin-top:-64px;position:relative;z-index:1}
+.tk{background:var(--card);border-radius:20px;box-shadow:0 14px 34px light-dark(rgba(110,26,23,.25),rgba(0,0,0,.55));display:grid;grid-template-columns:minmax(0,1fr) 128px;overflow:hidden}
+.tk .main{padding:20px 22px}
+.tk .lab{font-size:14px;color:var(--mute);font-weight:600}
+.tk h2{font-size:clamp(28px,7vw,40px);margin:6px 0 4px;text-wrap:balance}
+.tk .when{font-weight:600;font-size:17px}
+.tk .tv{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.live{margin-top:14px;padding:10px 12px;border-radius:12px;background:light-dark(#fff1e6,#3a1a15);font-size:14px}
+.live.on{background:var(--red);color:#fff}
+.live.on .cal{color:#fff;border-color:#ffd9bf}
+.lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dban{display:inline-block;background:var(--deep);color:#ffd9bf;font:700 15px Oswald,sans-serif;padding:4px 12px;border-radius:8px;margin-bottom:8px;text-transform:uppercase}
+html body.derbyw .top{background:linear-gradient(160deg,#4a0f0d,#1a0605)}
+body.derbyw .tk{box-shadow:0 0 0 3px var(--or),0 14px 34px rgba(110,26,23,.35)}
+.stub{background:var(--or);color:#2b0f0d;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;border-left:3px dashed var(--bg)}
+.stub .big{font:700 clamp(30px,8vw,42px)/1 Oswald,sans-serif}
+.stub small{font-size:13px;font-weight:600}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:light-dark(#fde6d3,#4a2219);color:light-dark(#7a2a12,#ffc79a);white-space:nowrap}
+.ic{width:30px;height:22px;vertical-align:-5px;margin-right:7px;border-radius:2px}
+.chip.tvc{background:var(--red);color:#fff}
+@media(max-width:480px){.tk{grid-template-columns:1fr}.stub{border-left:0;border-top:3px dashed var(--bg);flex-direction:row;gap:10px}}
+</style>
+<section class="wrap next" aria-label="Prossima partita">
+  <div class="tk" id="tk"><div class="main"><div class="lab">Prossima partita</div><h2>Caricamento…</h2></div><div class="stub"></div></div>
+</section>
+
+<section class="wrap" id="after" style="margin-top:18px" hidden>
+  <h3 style="font:600 15px Barlow,sans-serif;color:var(--mute);margin:0 0 8px">Partita successiva</h3>
+  <div id="after-c"></div>
+</section>
+<style>
+.res{margin-top:26px}
+.res h3,.list h3{font:600 15px Barlow,sans-serif;color:var(--mute);margin:0 0 8px}
+.rrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.r{flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.r b{font-family:Oswald,sans-serif;font-size:18px;color:var(--red);margin-left:4px}
+</style>
+<section class="wrap res">
+  <h3>Ultimi risultati</h3>
+  <div class="rrow" id="res"></div>
+</section>
+<nav class="wrap tiles" id="tiles" aria-label="Sezioni">
+  <button class="tile" data-go="calendario"><span class="ti">📅</span><span class="tn">Calendario</span><span class="ts" id="t-cal">Tutte le partite, orari e TV</span></button>
+  <button class="tile" data-go="stats"><span class="ti">🏆</span><span class="tn">Classifiche</span><span class="ts" id="t-cl">Serie A e Champions</span></button>
+  <button class="tile" data-go="risultati"><span class="ti">⚽</span><span class="tn">Risultati</span><span class="ts" id="t-res">Tutta la stagione</span></button>
+  <button class="tile" data-go="rosa"><span class="ti">👕</span><span class="tn">Rosa</span><span class="ts">Gol e assist dei giocatori</span></button>
+  <button class="tile" data-go="news"><span class="ti">📰</span><span class="tn">Notizie</span><span class="ts">Ultimi titoli giallorossi</span></button>
+  <button class="tile" data-go="stadio"><span class="ti">🏟</span><span class="tn">Allo stadio</span><span class="ts">Mezzi, parcheggi, ingresso</span></button>
+</nav>
+</div>
+<div class="page" id="calendario" data-t="Calendario" hidden>
+<section class="wrap blk" style="padding-bottom:0"><h2>Calendario</h2><p class="sub">Tutte le partite in programma, con orari, canali TV e calendario.</p></section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:14px auto 6px}
+.flt button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--red);background:transparent;color:var(--ink);font-weight:600}
+.flt button[aria-pressed=true]{background:var(--red);color:#fff}
+</style>
+<nav class="wrap flt" id="flt" aria-label="Filtri">
+  <button data-f="all" aria-pressed="true">Tutte</button>
+  <button data-f="SA" aria-pressed="false">Serie A</button>
+  <button data-f="UCL" aria-pressed="false">Champions</button>
+  <button data-f="CI" aria-pressed="false">Coppa Italia</button>
+  <button data-f="H" aria-pressed="false">In casa</button>
+</nav>
+
+<style>
+.list{margin-top:14px}
+.month{font:700 22px Oswald,sans-serif;color:var(--red);text-transform:capitalize;margin:22px 0 8px}
+.m{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.m.derby{border-color:var(--or);box-shadow:inset 4px 0 0 var(--or)}
+.m .t{text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.m .t .dd{font:700 30px/1 Oswald,sans-serif}
+.m .t .wd{font-size:13px;color:var(--mute);text-transform:capitalize}
+.m .t .hh{font:600 16px Oswald,sans-serif;color:var(--red);margin-top:4px;white-space:nowrap}
+.m .t .tbd{font-size:12px;color:var(--mute);line-height:1.2;margin-top:4px}
+.m .vs{font:600 20px/1.15 Oswald,sans-serif}
+.m .vs .ro{color:var(--red)}
+.m .meta{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.m .tags{display:flex;flex-wrap:wrap;gap:6px}
+.sheet{margin-top:10px}
+.sheet summary{cursor:pointer;font-weight:700;color:var(--red);font-size:14px;min-height:32px;display:flex;align-items:center}
+.sheet ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.sheet li{margin:3px 0}
+.fm{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;font-weight:700;font-size:12px;margin-right:3px;color:#fff}
+.fm.V{background:#2e9e5b}.fm.N{background:#8a8a8a}.fm.P{background:#c0392b}
+.note{font-size:13px;color:var(--mute);margin:28px 0 40px;line-height:1.5}
+</style>
+<section class="wrap list">
+  <button class="btn allcal" id="allcal" type="button" hidden>📅 Aggiungi tutte le partite al calendario</button>
+  <p class="src" id="calmsg" role="status"></p>
+  <div id="list"></div>
+  <p class="note" style="margin-bottom:0">⚠️ Trasferte vietate ai tifosi della Roma fino al 10 marzo 2027 (decisione dell'Osservatorio, fonte Corriere dello Sport).</p>
+  <p class="note">Dati aggiornati all'8 dicembre 2026. In Italia la Serie A è tutta su DAZN, con 3 partite a giornata anche su Sky/NOW (indicate quando già annunciate). Champions League: Sky Sport/NOW, la miglior gara del mercoledì su Prime Video. Coppa Italia: in chiaro su Mediaset (Italia 1 / Canale 5) e Mediaset Infinity. Dalla 20ª giornata orari e canali vengono fissati dalla Lega qualche settimana prima: controlla sempre a ridosso della partita.</p>
+</section>
+</div>
+
+<style>
+.stats{padding-top:22px;padding-bottom:10px}
+.stats h2{font-size:clamp(28px,6vw,38px);text-transform:uppercase;color:var(--red)}
+.stats .sub{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.seg button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--red);background:transparent;color:var(--ink);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg.s2 button{border-color:var(--or)}
+.seg.s2 button[aria-pressed=true]{background:var(--or);color:#2b0f0d}
+.tb{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+.tb th{font:600 13px Barlow,sans-serif;color:var(--mute);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tb td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tb th:nth-child(2),.tb td:nth-child(2){text-align:left;white-space:normal}
+.tb td:first-child{font-weight:700;color:var(--mute);width:2.4em;text-align:center}
+.tb td.pt{font:700 17px Oswald,sans-serif}
+.tb tr.me td{background:light-dark(#fde6d3,#4a2219);font-weight:700}
+.tb tr.me td:nth-child(2){color:var(--red)}
+.z1 td:first-child{box-shadow:inset 4px 0 0 #2e9e5b}.z2 td:first-child{box-shadow:inset 4px 0 0 var(--or)}.z3 td:first-child{box-shadow:inset 4px 0 0 #c0392b}
+.leg{font-size:13px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.src{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="wrap stats page" id="stats" data-t="Classifiche" hidden>
+  <h2>Classifiche</h2>
+  <p class="sub">Aggiornate al 7 dicembre 2026: Serie A dopo 14 giornate (ultimi posticipi Venezia-Sassuolo 2-1 e Fiorentina-Cagliari 3-1), Champions dopo 5 giornate.</p>
+  <div class="seg" id="sc"><button data-v="SA" aria-pressed="true">Serie A</button><button data-v="UCL" aria-pressed="false">Champions League</button></div>
+  <div class="seg s2" id="sk"><button data-v="cl" aria-pressed="true">Classifica</button><button data-v="gol" aria-pressed="false">Marcatori</button><button data-v="ass" aria-pressed="false">Assist</button></div>
+  <div class="scroll" id="st"></div>
+  <div id="sl"></div>
+</section>
+
+<style>
+.blk{padding-top:22px;padding-bottom:6px}
+.blk h2{font-size:clamp(28px,6vw,38px);text-transform:uppercase;color:var(--red)}
+.blk .sub{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.rl{display:grid;gap:8px}
+.rr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.rr .dt{font-size:13px;color:var(--mute);white-space:nowrap}
+.rr .sc{font:700 18px Oswald,sans-serif;white-space:nowrap}
+.rr .ro{color:var(--red);font-weight:700}
+.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center}
+.pl .nu{font:700 26px/1 Oswald,sans-serif;color:var(--or);grid-row:span 2}
+.pl .nm{font-weight:700;line-height:1.2}
+.pl .gs{font-size:13px;color:var(--mute)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.info h3{font:600 19px Oswald,sans-serif;margin:0 0 6px;color:var(--red)}
+.info ul{margin:0;padding-left:18px}.info li{margin:4px 0}
+</style>
+<section class="wrap blk page" id="risultati" data-t="Risultati" hidden>
+  <h2>Risultati stagione</h2>
+  <p class="sub">Tutte le partite giocate dalla Roma nel 2026/27, dalla più recente.</p>
+  <div class="seg" id="rf"><button data-v="all" aria-pressed="true">Tutte</button><button data-v="SA" aria-pressed="false">Serie A</button><button data-v="UCL" aria-pressed="false">Champions</button></div>
+  <div class="rl" id="rl"></div>
+</section>
+
+<section class="wrap blk page" id="rosa" data-t="La rosa" hidden>
+  <h2>La rosa</h2>
+  <p class="sub">Numero di maglia, gol e assist in Serie A 2026/27 (fonte: ESPN).</p>
+  <div class="seg" id="pf"><button data-v="all" aria-pressed="true">Tutti</button><button data-v="GK" aria-pressed="false">Portieri</button><button data-v="DF" aria-pressed="false">Difensori</button><button data-v="MF" aria-pressed="false">Centrocampisti</button><button data-v="FW" aria-pressed="false">Attaccanti</button></div>
+  <div class="sq" id="sq"></div>
+</section>
+
+<section class="wrap blk page" id="stadio" data-t="Allo stadio" hidden>
+  <h2>Allo stadio</h2>
+  <p class="sub">Stadio Olimpico, Viale dei Gladiatori, Foro Italico.</p>
+  <div class="info"><h3>Con i mezzi</h3><ul>
+    <li>Metro A fino a Flaminio, poi tram 2 fino al capolinea Piazza Mancini.</li>
+    <li>Metro A fino a Ottaviano, poi bus 32 fino a Piazzale della Farnesina.</li>
+    <li>Metro A fino a Lepanto, poi bus 280.</li>
+    <li>Nei giorni di partita alcune linee vengono potenziate: controlla Roma Mobilità prima di partire.</li></ul></div>
+  <div class="info"><h3>In auto e parcheggi</h3><ul>
+    <li>Dal Grande Raccordo Anulare, uscite Flaminia, Cassia o Salaria.</li>
+    <li>Parcheggi ufficiali vicino alla Curva Sud e alla Curva Nord, segnalati il giorno della partita.</li>
+    <li>In alternativa: lascia l'auto vicino a una fermata della metro A e prosegui con i mezzi.</li></ul></div>
+  <div class="info"><h3>Ingresso</h3><ul>
+    <li>Il biglietto è nominativo: porta un documento d'identità.</li>
+    <li>Per i biglietti in trasferta serve la AS Roma Card.</li>
+    <li>Arriva con anticipo: ai varchi ci sono i controlli.</li></ul>
+    <div class="lv" style="margin-top:10px"><a class="cal" href="https://www.asroma.com/it/biglietti" target="_blank" rel="noopener">Info biglietti</a><a class="cal" href="https://romamobilita.it" target="_blank" rel="noopener">Roma Mobilità</a></div></div>
+</section>
+
+<style>
+.news{background:linear-gradient(160deg,var(--red),var(--deep));color:#fff;padding:32px 0 40px}
+.news h2{font-size:clamp(28px,6vw,38px);text-transform:uppercase}
+.news .sub{color:#ffd9bf;font-size:14px;margin:4px 0 16px}
+.ntabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ntabs button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid #ffd9bf;background:transparent;color:#fff;font-weight:600}
+.ntabs button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#2b0f0d}
+.n{display:block;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;margin-bottom:8px;color:#fff;text-decoration:none}
+.n:hover,.n:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.n small{display:block;color:#ffc79a;font-size:13px;font-weight:600;margin-bottom:2px}
+.n span{font-weight:600;line-height:1.35}
+.srcs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+</style>
+<section class="news page" id="news" data-t="Notizie" hidden>
+  <div class="wrap">
+    <h2>Notizie giallorosse</h2>
+    <p class="sub">Ultimi titoli dal sito ufficiale della Roma, Il Romanista, Forza Roma e Corriere dello Sport (aggiornati al 9 dicembre, ore 13:50). Tocca un titolo per leggerlo sul sito; per le notizie in diretta apri i siti qui sotto.</p>
+    <div class="ntabs" id="ntabs">
+      <button data-s="all" aria-pressed="true">Tutte</button>
+      <button data-s="ASR" aria-pressed="false">Ufficiale</button>
+      <button data-s="ROM" aria-pressed="false">Il Romanista</button>
+      <button data-s="FR" aria-pressed="false">Forza Roma</button>
+      <button data-s="CDS" aria-pressed="false">Corriere dello Sport</button>
+    </div>
+    <div id="nl"></div>
+    <div class="srcs">
+      <a class="btn" href="https://www.asroma.com/it/news" target="_blank" rel="noopener">Sito ufficiale</a>
+      <a class="btn" href="https://www.ilromanista.eu/" target="_blank" rel="noopener">Il Romanista</a>
+      <a class="btn" href="https://www.forzaroma.info/" target="_blank" rel="noopener">Apri ForzaRoma.info</a>
+      <a class="btn" href="https://www.corrieredellosport.it/calcio/serie-a/roma" target="_blank" rel="noopener">Apri Corriere dello Sport</a>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const M=[
+["2026-12-13","12:30","SA",15,"Lazio",0,"Stadio Olimpico",["DAZN"],1],
+["2026-12-19","20:45","SA",16,"Juventus",1,"Stadio Olimpico",["DAZN","Sky Sport","NOW"]],
+["2027-01-02","18:00","SA",17,"Frosinone",1,"Stadio Olimpico",["DAZN"]],
+["2027-01-05","18:30","SA",18,"Venezia",0,"Stadio Penzo",["DAZN"]],
+["2027-01-09","18:00","SA",19,"Milan",1,"Stadio Olimpico",["DAZN"]],
+["2027-01-12","21:00","CI",0,"Hellas Verona",1,"Stadio Olimpico",["Mediaset","Mediaset Infinity"]],
+["2027-01-17","","SA",20,"Atalanta",0,"New Balance Arena, Bergamo",["DAZN"]],
+["2027-01-19","21:00","UCL",0,"AEK Atene",0,"OPAP Arena, Atene",["Sky Sport","NOW"]],
+["2027-01-24","","SA",21,"Udinese",1,"Stadio Olimpico",["DAZN"]],
+["2027-01-27","21:00","UCL",0,"Lille",1,"Stadio Olimpico",[]],
+["2027-01-31","","SA",22,"Monza",0,"U-Power Stadium",["DAZN"]],
+["2027-02-07","","SA",23,"Torino",1,"Stadio Olimpico",["DAZN"]],
+["2027-02-14","","SA",24,"Parma",1,"Stadio Olimpico",["DAZN"]],
+["2027-02-21","","SA",25,"Sassuolo",0,"Mapei Stadium",["DAZN"]],
+["2027-02-28","","SA",26,"Venezia",1,"Stadio Olimpico",["DAZN"]],
+["2027-03-07","","SA",27,"Juventus",0,"Allianz Stadium, Torino",["DAZN"]],
+["2027-03-14","","SA",28,"Genoa",0,"Stadio Ferraris",["DAZN"]],
+["2027-03-21","","SA",29,"Lecce",1,"Stadio Olimpico",["DAZN"]],
+["2027-04-04","","SA",30,"Bologna",1,"Stadio Olimpico",["DAZN"]],
+["2027-04-11","","SA",31,"Inter",0,"San Siro, Milano",["DAZN"]],
+["2027-04-18","","SA",32,"Lazio",1,"Stadio Olimpico",["DAZN"],1],
+["2027-04-25","","SA",33,"Frosinone",0,"Stadio Stirpe",["DAZN"]],
+["2027-05-02","","SA",34,"Napoli",1,"Stadio Olimpico",["DAZN"]],
+["2027-05-09","","SA",35,"Fiorentina",0,"Stadio Franchi",["DAZN"]],
+["2027-05-16","","SA",36,"Milan",0,"San Siro, Milano",["DAZN"]],
+["2027-05-23","","SA",37,"Como",1,"Stadio Olimpico",["DAZN"]],
+["2027-05-30","","SA",38,"Cagliari",0,"Unipol Domus",["DAZN"]]
+].map(a=>({d:a[0],h:a[1],c:a[2],g:a[3],o:a[4],home:!!a[5],st:a[6],tv:a[7],derby:!!a[8]}));
+
+const RES=[
+["2026-08-24","SA","Roma","Fiorentina",4,0],["2026-08-31","SA","Lecce","Roma",0,4],["2026-09-05","SA","Roma","Atalanta",2,1],["2026-09-10","UCL","Fenerbahçe","Roma",1,1],["2026-09-14","SA","Torino","Roma",0,2],["2026-09-19","SA","Roma","Inter",2,2],["2026-10-11","SA","Como","Roma",0,0],["2026-10-14","UCL","Roma","Real Madrid",3,4],["2026-10-17","SA","Roma","Genoa",2,0],["2026-10-20","UCL","Roma","Slovan Bratislava",4,0],["2026-10-24","SA","Napoli","Roma",3,3],["2026-10-27","SA","Roma","Cagliari",4,2],["2026-10-31","SA","Udinese","Roma",2,5],["2026-11-03","UCL","Manchester United","Roma",3,2],["2026-11-07","SA","Roma","Sassuolo",3,0],["2026-11-21","SA","Parma","Roma",1,5],["2026-11-25","UCL","Paris SG","Roma",2,2],["2026-11-29","SA","Roma","Monza",4,0],["2026-12-04","SA","Bologna","Roma",1,0],["2026-12-08","UCL","Roma","Sporting Lisbona",0,0]
+].map(a=>({d:a[0],c:a[1],h:a[2],a:a[3],hs:a[4],as:a[5]}));
+const out=r=>{const ro=r.h==="Roma"?r.hs:r.as,op=r.h==="Roma"?r.as:r.hs;return ro>op?"V":ro<op?"P":"N"};
+const R=RES.slice(-3).reverse().map(r=>[r.h,r.a,`${r.hs}-${r.as}`]);
+const IC={
+SA:'<svg class="ic" viewBox="0 0 30 20" aria-label="Serie A"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/><rect width="30" height="20" fill="none" stroke="#0003"/></svg>',
+UCL:'<svg class="ic" viewBox="0 0 24 24" aria-label="Champions League"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#f2c14e" stroke="#7a5a10" stroke-width="1.2"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="#7a5a10" stroke-width="1.2"/><rect x="10.5" y="13" width="3" height="4" fill="#f2c14e"/><rect x="7" y="17" width="10" height="3" rx="1" fill="#7a5a10"/></svg>',
+CI:'<svg class="ic" viewBox="0 0 24 24" aria-label="Coppa Italia"><circle cx="12" cy="12" r="11" fill="#009246"/><circle cx="12" cy="12" r="7.5" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#ce2b37"/></svg>'};
+const CN={SA:"Serie A",UCL:"Champions League",CI:"Coppa Italia · ottavi"};
+const dt=m=>{const[y,mo,da]=m.d.split("-").map(Number);const[hh,mm]=(m.h||"12:00").split(":").map(Number);return new Date(y,mo-1,da,hh,mm)};
+const fD=(x,o)=>x.toLocaleDateString("it-IT",o);
+const teams=m=>m.home?`<span class="ro">Roma</span> – ${m.o}`:`${m.o} – <span class="ro">Roma</span>`;
+const comp=m=>IC[m.c]+CN[m.c]+(m.g?` · ${m.g}ª giornata`:"");
+const tvs=m=>m.tv.map(t=>`<span class="chip tvc">${t}</span>`).join("");
+
+
+const p2=n=>String(n).padStart(2,"0");
+const utc=m=>{const[y,mo,d]=m.d.split("-").map(Number);const[hh,mm]=m.h.split(":").map(Number);const off=m.d>="2027-03-28"?2:1;return new Date(Date.UTC(y,mo-1,d,hh-off,mm))};
+const fz=x=>`${x.getUTCFullYear()}${p2(x.getUTCMonth()+1)}${p2(x.getUTCDate())}T${p2(x.getUTCHours())}${p2(x.getUTCMinutes())}00Z`;
+const dd=s=>s.replace(/-/g,"");
+const nextDay=s=>{const[y,mo,d]=s.split("-").map(Number);const x=new Date(Date.UTC(y,mo-1,d+1));return `${x.getUTCFullYear()}${p2(x.getUTCMonth()+1)}${p2(x.getUTCDate())}`};
+const ttl=m=>(m.home?`Roma - ${m.o}`:`${m.o} - Roma`)+(m.h?"":" (orario da definire)");
+const desc=m=>`${CN[m.c]}${m.g?" · "+m.g+"ª giornata":""}${m.tv.length?" · TV: "+m.tv.join(", "):""}`;
+const span=m=>m.h?[fz(utc(m)),fz(new Date(utc(m).getTime()+2*36e5))]:[dd(m.d),nextDay(m.d)];
+const gcal=m=>{const[a,b]=span(m);return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(ttl(m))+"&dates="+a+"/"+b+"&details="+encodeURIComponent(desc(m))+"&location="+encodeURIComponent(m.st)};
+const esc=s=>s.replace(/([,;\\])/g,"\\$1");
+const vev=m=>{const[a,b]=span(m);const t=m.h?`DTSTART:${a}\r\nDTEND:${b}`:`DTSTART;VALUE=DATE:${a}\r\nDTEND;VALUE=DATE:${b}`;return `BEGIN:VEVENT\r\nUID:roma-${m.d}-${m.c}@amosololaroma\r\nDTSTAMP:${fz(new Date())}\r\n${t}\r\nSUMMARY:${esc(ttl(m))}\r\nDESCRIPTION:${esc(desc(m))}\r\nLOCATION:${esc(m.st)}\r\nEND:VEVENT`};
+const ics=ms=>`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Amo solo la Roma//IT\r\nCALSCALE:GREGORIAN\r\n${ms.map(vev).join("\r\n")}\r\nEND:VCALENDAR\r\n`;
+let DL=null;const msg=document.getElementById("calmsg");
+async function save(name,ms){if(!DL)return;try{await DL.save({filename:name,data:ics(ms)});msg.textContent="File calendario pronto: aprilo per aggiungere le partite (funziona con Apple e Google Calendar)."}catch(e){msg.textContent=e&&e.code==="declined"?"":"Download non disponibile qui: usa i tasti Google Calendar."}}
+const SA=[["Lazio",11,3,0,36],["Roma",10,3,1,33],["Inter",10,3,1,33],["Milan",10,3,1,33],["Como",9,2,3,29],["Frosinone",7,3,4,24],["Juventus",7,3,4,24],["Bologna",6,4,4,22],["Napoli",5,4,5,19],["Atalanta",5,4,5,19],["Genoa",5,2,7,17],["Cagliari",5,1,8,16],["Torino",4,3,7,15],["Monza",4,1,9,13],["Lecce",4,1,9,13],["Fiorentina",3,3,8,12],["Venezia",3,1,10,10],["Sassuolo",2,3,9,9],["Udinese",2,3,9,9],["Parma",2,2,10,8]];
+
+const UC=[["Real Madrid",5,0,0,15],["Paris SG",4,1,0,13],["Como",4,0,1,12],["Barcellona",4,0,1,12],["Liverpool",4,0,1,12],["Real Betis",4,0,1,12],["Arsenal",3,2,0,11],["Manchester City",3,1,1,10],["Sporting CP",3,1,1,10],["Borussia Dortmund",3,1,1,10],["Aston Villa",3,0,2,9],["Inter",3,0,2,9],["Club Brugge",3,0,2,9],["Galatasaray",3,0,2,9],["Bayern Monaco",2,2,1,8],["Fenerbahçe",2,2,1,8],["Stoccarda",2,1,2,7],["Atlético Madrid",2,1,2,7],["Manchester United",2,1,2,7],["Bodø/Glimt",2,1,2,7],["LASK Linz",2,0,3,6],["Porto",2,0,3,6],["RB Lipsia",2,0,3,6],["Villarreal",2,0,3,6],["Roma",1,2,2,5],["Shakhtar",1,1,3,4],["Viking",1,1,3,4],["Napoli",1,1,3,4],["Lille",1,1,3,4],["PSV",1,1,3,4],["AEK Atene",1,0,4,3],["Feyenoord",1,0,4,3],["Sabah",1,0,4,3],["Lens",1,0,4,3],["Slavia Praga",0,1,4,1],["Slovan Bratislava",0,0,5,0]];
+
+const AL={"Sporting Lisbona":"Sporting CP"};
+function sheet(m){
+  const T=m.c==="UCL"?UC:m.c==="SA"?SA:null;let s="";
+  if(T){const i=T.findIndex(r=>r[0]===(AL[m.o]||m.o));if(i>=0)s+=`<li><b>${m.o}</b> in classifica: ${i+1}° posto, ${T[i][4]} punti (${T[i][1]}V ${T[i][2]}N ${T[i][3]}P)</li>`}
+  const ri=SA.findIndex(r=>r[0]==="Roma"),ui=UC.findIndex(r=>r[0]==="Roma");
+  s+=m.c==="UCL"?`<li><b>Roma</b> in Champions: ${ui+1}° posto, ${UC[ui][4]} punti</li>`:`<li><b>Roma</b> in Serie A: ${ri+1}° posto, ${SA[ri][4]} punti</li>`;
+  const an=RES.find(r=>r.c===m.c&&(r.h===m.o||r.a===m.o));
+  if(an)s+=`<li>Andata: ${an.h} ${an.hs}-${an.as} ${an.a}</li>`;
+  const f=RES.slice(-5).map(out);
+  s+=`<li>Forma Roma (ultime 5): ${f.map(x=>`<span class="fm ${x}">${x}</span>`).join("")}</li>`;
+  if(m.derby)s+=`<li>🐺 Derby della Capitale</li>`;
+  return `<details class="sheet"><summary>Scheda partita</summary><ul>${s}</ul></details>`;
+}
+
+const now=new Date();
+const up=M.filter(m=>dt(m).getTime()+2.2*36e5>now.getTime());
+
+document.getElementById("res").innerHTML=R.map(r=>`<div class="r">${r[0]}–${r[1]}<b>${r[2]}</b></div>`).join("");
+
+const tk=document.getElementById("tk");
+function hero(){
+  const n=up[0];if(!n){tk.innerHTML='<div class="main"><h2>Stagione finita. Forza Roma!</h2></div>';return}
+  const t=dt(n),diff=t-new Date();
+  const days=Math.floor(diff/864e5),hrs=Math.floor(diff%864e5/36e5),min=Math.floor(diff%36e5/6e4);
+  const today=t.toDateString()===new Date().toDateString();
+  let big,sm;
+  if(diff<=0){big="LIVE";sm="si gioca adesso"}
+  else if(today){big=n.h;sm=`${+n.h.slice(0,2)>=17?"stasera":"oggi"} · tra ${hrs}h ${min}m`}
+  else{big=days;sm=days===1?"giorno":"giorni";sm+=` · ${hrs}h ${min}m`}
+  const dw=n.derby&&diff<7*864e5;document.body.classList.toggle("derbyw",dw);
+  tk.innerHTML=`<div class="main">${dw?'<div class="dban">🐺 Settimana del derby della Capitale</div>':''}<div class="lab">${n.derby?"Derby! · ":""}Prossima partita · ${comp(n)}</div>
+  <h2>${teams(n)}</h2>
+  <div class="when">${fD(t,{weekday:"long",day:"numeric",month:"long"})}${n.h?` · ore ${n.h}`:" · orario da definire"}</div>
+  <div class="meta" style="color:var(--mute);font-size:14px">${n.st}</div>
+  <div class="tv">${tvs(n)}</div>
+  <div class="live${diff<=0?" on":""}"><b>${diff<=0?"🔴 In diretta ora":today?(+n.h.slice(0,2)>=17?"Stasera in diretta":"Oggi in diretta"):"Il giorno della partita"}:</b> formazioni, gol e cronaca minuto per minuto
+  <div class="lv"><a class="cal" href="https://sport.sky.it/calcio/squadre/roma/calendario-risultati" target="_blank" rel="noopener">Sky Sport live</a><a class="cal" href="https://www.ilromanista.eu/" target="_blank" rel="noopener">Il Romanista</a><a class="cal" href="https://www.forzaroma.info/" target="_blank" rel="noopener">Forza Roma</a></div></div></div>
+  <div class="stub"><div class="big">${big}</div><small>${sm}</small></div>`;
+}
+hero();setInterval(hero,30000);
+
+const card=(m,open)=>{const t=dt(m);return `<article class="m${m.derby?" derby":""}"><div class="t"><div class="dd">${t.getDate()}</div><div class="wd">${fD(t,{weekday:"short"})}</div>${m.h?`<div class="hh">${m.h}</div>`:`<div class="tbd">orario da definire</div>`}</div>
+    <div><div class="vs">${teams(m)}</div><div class="meta">${comp(m)} · ${m.home?"🏟 casa":"trasferta"} · ${m.st}</div><div class="tags">${m.derby?'<span class="chip">Derby</span>':""}${tvs(m)}<a class="cal" href="${gcal(m)}" target="_blank" rel="noopener">Google Calendar</a><button class="cal ics" type="button" data-i="${M.indexOf(m)}" hidden>Calendario Apple</button>${m.home?'<a class="tix" href="https://www.asroma.com/it/biglietti" target="_blank" rel="noopener">🎟 Biglietti</a>':""}</div>${open?sheet(m).replace("<details ","<details open "):sheet(m)}</div></article>`};
+function nextPage(){
+  const n=up[1],el=document.getElementById("after");
+  if(!n){el.hidden=true;return}
+  el.hidden=false;document.getElementById("after-c").innerHTML=card(n);
+}
+let F="all";try{F=localStorage.getItem("asr-f")||"all"}catch(e){}
+function list(){
+  const xs=up.filter(m=>F==="all"||(F==="H"?m.home:m.c===F));
+  let last="",out="";
+  for(const m of xs){
+    const t=dt(m),mk=fD(t,{month:"long",year:"numeric"});
+    if(mk!==last){out+=`<div class="month">${mk}</div>`;last=mk}
+    out+=card(m);continue;
+    out+=`<article class="m${m.derby?" derby":""}"><div class="t"><div class="dd">${t.getDate()}</div><div class="wd">${fD(t,{weekday:"short"})}</div>${m.h?`<div class="hh">${m.h}</div>`:`<div class="tbd">orario da definire</div>`}</div>
+    <div><div class="vs">${teams(m)}</div><div class="meta">${comp(m)} · ${m.home?"🏟 casa":"trasferta"} · ${m.st}</div><div class="tags">${m.derby?'<span class="chip">Derby</span>':""}${tvs(m)}<a class="cal" href="${gcal(m)}" target="_blank" rel="noopener">Google Calendar</a><button class="cal ics" type="button" data-i="${M.indexOf(m)}" hidden>Calendario Apple</button>${m.home?'<a class="tix" href="https://www.asroma.com/it/biglietti" target="_blank" rel="noopener">🎟 Biglietti</a>':""}</div>${sheet(m)}</div></article>`;
+  }
+  document.getElementById("list").innerHTML=out||'<p class="note">Nessuna partita per questo filtro.</p>';
+  if(window.__dl)document.querySelectorAll(".ics").forEach(b=>b.hidden=false);
+  document.querySelectorAll("#flt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===F));
+}
+document.getElementById("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F=b.dataset.f;try{localStorage.setItem("asr-f",F)}catch(e){}list()});
+list();nextPage();
+document.getElementById("after").addEventListener("click",e=>{const b=e.target.closest(".ics");if(!b)return;const m=M[+b.dataset.i];save(`Roma-${m.o.replace(/[^A-Za-z]/g,"")}-${m.d}.ics`,[m])});
+
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest(".ics");if(!b)return;const m=M[+b.dataset.i];save(`Roma-${m.o.replace(/[^A-Za-z]/g,"")}-${m.d}.ics`,[m])});
+document.getElementById("allcal").addEventListener("click",()=>save("Partite-Roma-2026-27.ics",up));
+(async()=>{try{DL=await claude.use("downloads")}catch(e){}if(DL){document.getElementById("allcal").hidden=false;window.__dl=1;document.querySelectorAll(".ics").forEach(b=>b.hidden=false)}})();
+
+const N=[
+["ASR","8 dic","Le parole di Gasperini dopo Roma-Sporting CP","https://www.asroma.com/it/notizie/76349/le-parole-di-gasperini-dopo-roma-sporting-cp"],
+["ASR","7 dic","Le parole di mister Scala alla vigilia di Roma-Sporting CP","https://www.asroma.com/it/notizie/76340/le-parole-di-mister-scala-alla-vigilia-di-roma-sporting-cp"],
+["ASR","4 dic","Gasperini dopo Bologna-Roma: le sue parole","https://www.asroma.com/it/notizie/76335/le-parole-di-gasperini-dopo-bologna-roma"],
+["ROM","9 dic, 11:39","Il messaggio di Ndicka: «Impariamo e andiamo avanti, domenica c'è il derby»","https://www.ilromanista.eu/news/as-roma/174948/foto-il-messaggio-di-ndicka-impariamo-e-andiamo-avanti-domenica-ce-il-derby"],
+["ROM","9 dic","Svilar: «Le ultime due gare non spostano nulla in vista del derby»","https://www.ilromanista.eu/news/as-roma/174942/video-svilar-le-ultime-due-gare-non-spostano-nulla-in-vista-del-derby"],
+["ROM","8 dic, 23:46","Hermoso: «Gestione assurda, l'arbitro doveva far giocare di più»","https://www.ilromanista.eu/news/as-roma/174940/hermoso-gestione-assurda-larbitro-doveva-far-giocare-di-piu"],
+["ROM","8 dic, 23:26","Gasperini: «Partita spezzettata, ormai si gioca più in Italia che in Europa»","https://www.ilromanista.eu/news/as-roma/174937/gasperini-partita-spezzettata-ormai-si-gioca-piu-in-italia-che-in-europa"],
+["FR","9 dic, 12:38","Roma, speranze per Rensch: l'olandese può tornare con la Juventus","https://www.forzaroma.info/news-as-roma/roma-speranze-per-rensch-lolandese-puo-tornare-con-la-juventus/"],
+["FR","9 dic, 11:47","Aek Atene-Galatasaray, rischio stangata per i greci: una buona notizia per la Roma","https://www.forzaroma.info/news-as-roma/aek-atene-galatasaray-rischio-stangata-per-i-greci-una-buona-notizia-per-la-roma/"],
+["FR","9 dic, 11:16","Ndicka suona la carica: «Impariamo e riprendiamo. Ora testa al derby»","https://www.forzaroma.info/news-as-roma/ndicka-suona-la-carica-impariamo-e-riprendiamo-ora-testa-al-derby/"],
+["FR","9 dic, 10:47","Calciomercato Roma, il Fenerbahce offre di nuovo Oosterwolde: la situazione","https://www.forzaroma.info/calciomercato-as-roma/calciomercato-roma-il-fenerbahce-offre-di-nuovo-oosterwolde-la-situazione/"],
+["FR","9 dic, 10:11","Lazio-Roma, le tre (probabili) mosse di Gasp: Ghilardi su Isaksen, il ritorno di Mancini e...","https://www.forzaroma.info/news-as-roma/lazio-roma-le-tre-probabili-mosse-di-gasp-ghilardi-su-isaksen-e-il-ritorno-di-mancini/"],
+["CDS","9 dic","«Forza Roma, Papa». Leone XIV si gira e risponde così al tifoso a piazza di Spagna","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/09-153168755/forza_roma_papa_leone_xiv_si_gira_e_risponde_cos_al_tifoso_a_piazza_di_spagna"],
+["CDS","9 dic","Le scelte di Gasperini","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/09-153167615/le_scelte_di_gasperini"],
+["CDS","9 dic","Il rilancio nel derby","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/09-153166613/il_rilancio_nel_derby"],
+["CDS","9 dic","L'arbitro Kovacs nei guai per il VAR, perché quello di Hermoso su Suarez non è rigore","https://www.corrieredellosport.it/news/calcio/moviola/2026/12/09-153161952/l_arbitro_kovacs_nei_guai_per_il_var_perch_quello_di_hermoso_su_suarez_non_rigore"],
+["CDS","9 dic","Pagelle Roma-Sporting, tutti i voti dei giallorossi: pilastro N'Dicka, Mora è il peggiore","https://www.corrieredellosport.it/foto/calcio/champions-league/2026/12/09-153161059/pagelle_roma-sporting_tutti_i_voti_dei_giallorossi_pilastro_n_dicka_mora_il_peggiore"],
+["CDS","8 dic","Hermoso si sfoga, che rabbia per l'arbitraggio di Kovacs: «Non ci ha lasciato giocare, totalmente assurdo»","https://www.corrieredellosport.it/news/calcio/champions-league/2026/12/08-153159073/hermoso_si_sfoga_che_rabbia_per_l_arbitraggio_di_kovacs_non_ci_ha_lasciato_giocare_totalmente_assurdo"]
+];
+
+const ST={
+SA:{gol:[["Malen","Roma",13],["Gustavo Varela","Monza",12],["Thuram","Inter",9],["Krstović","Atalanta",8],["Raimondo","Frosinone",8],["Pio Esposito","Inter",8],["Douvikas","Como",7],["Rabiot","Milan",6],["Osmajić","Genoa",6]],
+ass:[["Zaccagni","Lazio",7],["Zalewski","Atalanta",7],["Rabiot","Milan",6],["Wesley","Roma",5],["Diouf","Inter",5],["Schmid","Frosinone",4],["Kvernadze","Frosinone",4],["Nico Paz","Como",4],["Couto","Como",4],["Ghedjemis","Frosinone",4]],
+gs:"Fonte: Sky Sport e DAZN, più i gol di Frosinone-Inter (ANSA), dopo la 13ª giornata, Bologna-Roma, Monza-Como e Frosinone-Inter.",as:"Fonte: PianetaFanta, dopo la 13ª giornata e Bologna-Roma."},
+UCL:{gol:[["Douvikas","Como",6],["Mbappé","Real Madrid",6],["Luis Suárez","Sporting CP",6],["Haaland","Manchester City",5],["Malen","Roma",5],["Tresoldi","Club Brugge",5],["Batrakov","Galatasaray",4],["Dembélé","Paris SG",4],["Kane","Bayern Monaco",4],["Raphinha","Barcellona",4],["Guirassy","Borussia Dortmund",4]],
+ass:[["Nico Paz","Como",5],["Lamine Yamal","Barcellona",4],["Brahim Díaz","Real Madrid",3],["João Neves","Paris SG",3],["Dembélé","Paris SG",3],["Kane","Bayern Monaco",3],["Forbs","Club Brugge",3],["Tripić","Viking",3],["Akliouche","Paris SG",3],["Arda Güler","Real Madrid",3]],
+gs:"Fonte: UEFA, dopo la 5ª giornata.",as:"Fonte: Futdados (dati ufficiali delle partite), aggiornata al 19 novembre, dopo la 4ª giornata."}};
+let SC="SA",SK="cl";
+function stats(){
+  let t="",l="";
+  if(SK==="cl"){
+    const T=SC==="SA"?SA:UC;
+    t=`<table class="tb"><thead><tr><th>#</th><th>Squadra</th><th>V</th><th>N</th><th>P</th><th>Pt</th></tr></thead><tbody>`+T.map((r,i)=>{const p=i+1;let z="";if(SC==="UCL")z=p<=8?"z1":p<=24?"z2":"z3";else z=p<=4?"z1":p>=18?"z3":"";return `<tr class="${z}${r[0]==="Roma"?" me":""}"><td>${p}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="pt">${r[4]}</td></tr>`}).join("")+`</tbody></table>`;
+    l=SC==="UCL"?`<div class="leg"><span><i style="background:#2e9e5b"></i>1-8 agli ottavi</span><span><i style="background:var(--or)"></i>9-24 spareggi</span><span><i style="background:#c0392b"></i>25-36 eliminate</span></div>`:`<div class="leg"><span><i style="background:#2e9e5b"></i>Zona Champions</span><span><i style="background:#c0392b"></i>Zona retrocessione</span></div>`;
+  }else{
+    const T=ST[SC][SK],lab=SK==="gol"?"Gol":"Assist";
+    t=`<table class="tb"><thead><tr><th>#</th><th>Giocatore</th><th>Squadra</th><th>${lab}</th></tr></thead><tbody>`+T.map((r,i)=>`<tr class="${r[1]==="Roma"?"me":""}"><td>${i&&T[i-1][2]===r[2]?"":i+1}</td><td>${r[0]}</td><td style="text-align:left;white-space:normal">${r[1]}</td><td class="pt">${r[2]}</td></tr>`).join("")+`</tbody></table>`;
+    l=`<p class="src">${SK==="gol"?ST[SC].gs:ST[SC].as}</p>`;
+  }
+  document.getElementById("st").innerHTML=t;document.getElementById("sl").innerHTML=l;
+  document.querySelectorAll("#sc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===SC));
+  document.querySelectorAll("#sk button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===SK));
+}
+document.getElementById("sc").addEventListener("click",e=>{const b=e.target.closest("button");if(b){SC=b.dataset.v;stats()}});
+document.getElementById("sk").addEventListener("click",e=>{const b=e.target.closest("button");if(b){SK=b.dataset.v;stats()}});
+stats();
+let RF="all";
+function results(){
+  document.getElementById("rl").innerHTML=RES.filter(r=>RF==="all"||r.c===RF).slice().reverse().map(r=>{const x=out(r),t=new Date(r.d+"T12:00");return `<div class="rr"><span class="fm ${x}">${x}</span><div><div>${r.h==="Roma"?'<span class="ro">Roma</span>':r.h} – ${r.a==="Roma"?'<span class="ro">Roma</span>':r.a}</div><div class="dt">${IC[r.c]}${fD(t,{day:"numeric",month:"short"})}</div></div><span class="sc">${r.hs}-${r.as}</span></div>`}).join("");
+  document.querySelectorAll("#rf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===RF));
+}
+document.getElementById("rf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){RF=b.dataset.v;results()}});
+results();
+const SQ=[[99,"Mile Svilar","GK"],[95,"Pierluigi Gollini","GK"],[32,"Devis Vásquez","GK"],[12,"Levente Kilvinger","GK"],[70,"Giorgio De Marzi","GK"],
+[2,"Devyne Rensch","DF",0,0],[3,"Konstantinos Koulierakis","DF",0,0],[5,"Evan Ndicka","DF",1,0],[20,"Nahuel Molina","DF",0,2],[22,"Mario Hermoso","DF",2,0],[23,"Gianluca Mancini","DF",0,2],[26,"Leonardo Balerdi","DF",2,0],[43,"Wesley","DF",0,5],[77,"Emanuele Lulli","DF",2,2],[87,"Daniele Ghilardi","DF",1,2],
+[4,"Bryan Cristante","MF",1,1],[7,"Lorenzo Pellegrini","MF",0,0],[15,"Marten de Roon","MF",0,0],[17,"Manu Koné","MF",2,1],[61,"Niccolò Pisilli","MF",3,0],[63,"Alessandro Di Nunzio","MF",0,0],[64,"Valerio Maccaroni","MF",0,0],[86,"Rodrigo Mora","MF",5,1],
+[9,"Santiago Castro","FW",2,2],[14,"Donyell Malen","FW",13,3],[18,"Matías Soulé","FW",5,3],[21,"Paulo Dybala","FW",0,4],[68,"Antonio Arena","FW",0,0],[72,"Lorenzo Paratici","FW",0,0],[78,"Mandjou Camara","FW",0,0]];
+const RL={GK:"Portiere",DF:"Difensore",MF:"Centrocampista",FW:"Attaccante"};
+let PF="all";
+function squad(){
+  document.getElementById("sq").innerHTML=SQ.filter(p=>PF==="all"||p[2]===PF).map(p=>`<div class="pl"><span class="nu">${p[0]}</span><span class="nm">${p[1]}</span><span class="gs">${RL[p[2]]}${p[2]!=="GK"?` · ${p[3]} gol · ${p[4]} assist`:""}</span></div>`).join("");
+  document.querySelectorAll("#pf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===PF));
+}
+document.getElementById("pf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){PF=b.dataset.v;squad()}});
+squad();
+
+const SN={ASR:"Sito ufficiale AS Roma",ROM:"Il Romanista",FR:"Forza Roma",CDS:"Corriere dello Sport"};
+let S="all";
+function news(){
+  document.getElementById("nl").innerHTML=N.filter(n=>S==="all"||n[0]===S).map(n=>`<a class="n" href="${n[3]}" target="_blank" rel="noopener"><small>${SN[n[0]]} · ${n[1]}</small><span>${n[2]}</span></a>`).join("");
+  document.querySelectorAll("#ntabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===S));
+}
+document.getElementById("ntabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S=b.dataset.s;news()});
+news();
+
+(()=>{
+const home=document.getElementById("home"),bar=document.getElementById("pbar"),pt=document.getElementById("ptitle");
+const pages=[...document.querySelectorAll(".page")];
+let depth=0;
+function show(id,dir){
+  const pg=pages.find(x=>x.id===id);
+  pages.forEach(x=>x.hidden=x!==pg);
+  home.hidden=!!pg;bar.hidden=!pg;
+  if(pg){pt.textContent=pg.dataset.t;document.title=pg.dataset.t+" · Amo solo la Roma"}
+  else{document.title="Amo solo la Roma";home.classList.remove("back");if(dir==="back"){void home.offsetWidth;home.classList.add("back")}}
+  window.scrollTo(0,0);
+}
+window.__go=id=>go(id);function go(id){depth++;try{history.pushState({p:id,d:depth},"","#"+id)}catch(e){}show(id)}
+function goHome(){if(depth>0){const n=depth;depth=0;try{history.go(-n);return}catch(e){}}try{history.replaceState({p:""},"",location.pathname+location.search)}catch(e){}show("","back")}
+function back(){if(depth>0){depth--;try{history.back();return}catch(e){}}show("","back")}
+window.addEventListener("popstate",e=>{const id=(e.state&&e.state.p)||location.hash.slice(1);depth=(e.state&&e.state.d)||0;show(id,"back")});
+document.getElementById("tiles").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+document.getElementById("bk").addEventListener("click",back);
+document.getElementById("cx").addEventListener("click",goHome);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!bar.hidden)goHome()});
+const h=location.hash.slice(1);show(pages.some(x=>x.id===h)?h:"");
+// riepiloghi sulle tessere
+try{
+  const ri=SA.findIndex(r=>r[0]==="Roma");document.getElementById("t-cl").textContent=`Roma ${ri+1}ª in Serie A · ${SA[ri][4]} punti`;
+  document.getElementById("t-cal").textContent=`${up.length} partite in programma`;
+  const f=RES.slice(-5).map(out).join(" ");document.getElementById("t-res").textContent=`Ultime 5: ${f}`;
+}catch(e){}
+})();
+}
+</script>
+</body>
+</html>
