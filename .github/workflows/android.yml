@@ -1,0 +1,96 @@
+name: Android - crea il file per Google Play
+
+# Si avvia a mano: GitHub > Actions > "Android - crea il file per Google Play" > Run workflow
+# Il file .aab firmato si scarica dal riepilogo dell'esecuzione (sezione "Artifacts").
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versione dell'app (es. 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      APP_VERSION: ${{ inputs.version }}
+      KEY_ALIAS: emme-upload
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Controlla i segreti
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PW" ]; then
+            echo "::error::Mancano i segreti ANDROID_KEYSTORE_B64 / ANDROID_KEYSTORE_PASSWORD"; exit 1
+          fi
+
+      - name: Installa dipendenze
+        run: npm ci
+
+      - name: Crea il progetto Android
+        run: |
+          npm run fonts
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#a8322d' --splashBackgroundColor '#a8322d'
+          npx cap sync android
+
+      - name: Imposta versione
+        run: |
+          G=android/app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode ${VERSION_CODE}/" "$G"
+          sed -i -E "s/versionName \"[^\"]*\"/versionName \"${APP_VERSION}\"/" "$G"
+          grep -E "versionCode|versionName|targetSdk|applicationId" "$G" android/variables.gradle || true
+
+      - name: Compila (bundle release)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease
+
+      - name: Firma con la chiave di caricamento EMME SRL
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$KS_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/keys/upload.keystore"
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          OUT="$GITHUB_WORKSPACE/amo-solo-la-roma-${APP_VERSION}-${VERSION_CODE}.aab"
+          cp "$AAB" "$OUT"
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$RUNNER_TEMP/keys/upload.keystore" -storepass "$KS_PW" -keypass "$KS_PW" \
+            "$OUT" "$KEY_ALIAS"
+          jarsigner -verify "$OUT" | tail -1
+          echo "AAB_PATH=$OUT" >> "$GITHUB_ENV"
+
+      - name: Pulizia chiave
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amo-solo-la-roma-android-${{ inputs.version }}-${{ github.run_number }}
+          path: ${{ env.AAB_PATH }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Fatto
+        run: echo "Versione $APP_VERSION (codice $VERSION_CODE) pronta. Scarica il file .aab da Artifacts e caricalo su Google Play Console."
