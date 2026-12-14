@@ -10,6 +10,9 @@ on:
         required: true
         default: "1.0.0"
 
+permissions:
+  contents: write
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -38,9 +41,8 @@ jobs:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KS_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          if [ -z "$KS_B64" ] || [ -z "$KS_PW" ]; then
-            echo "::error::Mancano i segreti ANDROID_KEYSTORE_B64 / ANDROID_KEYSTORE_PASSWORD"; exit 1
-          fi
+          if [ -n "$KS_B64" ] && [ -n "$KS_PW" ]; then echo "SIGN=1" >> "$GITHUB_ENV"
+          else echo "::notice::Segreti di firma assenti: creo il file .aab NON firmato sul ramo android-build"; echo "SIGN=0" >> "$GITHUB_ENV"; fi
 
       - name: Installa dipendenze
         run: npm ci
@@ -65,7 +67,19 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon bundleRelease
 
+      - name: Senza firma - pubblica il file sul ramo android-build
+        if: env.SIGN == '0'
+        run: |
+          OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$OUT/amo-solo-la-roma-${APP_VERSION}-${VERSION_CODE}-unsigned.aab"
+          cd "$OUT"
+          git init -q -b android-build
+          git -c user.name=github-actions -c user.email=actions@github.com add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "AAB non firmato ${APP_VERSION} (${VERSION_CODE})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-build
+
       - name: Firma con la chiave di caricamento EMME SRL
+        if: env.SIGN == '1'
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KS_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -86,6 +100,7 @@ jobs:
         run: rm -rf "$RUNNER_TEMP/keys"
 
       - uses: actions/upload-artifact@v4
+        if: env.SIGN == '1'
         with:
           name: amo-solo-la-roma-android-${{ inputs.version }}-${{ github.run_number }}
           path: ${{ env.AAB_PATH }}
