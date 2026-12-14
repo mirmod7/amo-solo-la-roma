@@ -54,6 +54,20 @@ jobs:
           npx capacitor-assets generate --android --iconBackgroundColor '#a8322d' --splashBackgroundColor '#a8322d'
           npx cap sync android
 
+      - name: Rimuovi permesso sveglie esatte (non serve, evita rifiuti su Google Play)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          python3 - "$M" <<'PY'
+          import sys,re
+          p=sys.argv[1]; s=open(p).read()
+          if 'xmlns:tools' not in s:
+              s=s.replace('<manifest ','<manifest xmlns:tools="http://schemas.android.com/tools" ',1)
+          if 'SCHEDULE_EXACT_ALARM' not in s:
+              s=s.replace('</manifest>','    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />\n</manifest>')
+          open(p,'w').write(s)
+          PY
+          grep -n "SCHEDULE_EXACT_ALARM\|xmlns:tools" "$M"
+
       - name: Imposta versione
         run: |
           G=android/app/build.gradle
