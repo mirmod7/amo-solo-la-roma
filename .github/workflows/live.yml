@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "7 9-21 * * *"
   workflow_dispatch:
+    inputs:
+      prova:
+        description: "Prova di collegamento (non segue nessuna partita)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -25,4 +30,4 @@ jobs:
         env:
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 live/live.py
+        run: python3 live/${{ inputs.prova && 'prova' || 'live' }}.py
