@@ -1,9 +1,9 @@
 {
 "version": 1,
-"updated": "22 dicembre 2026, ore 23:45",
+"updated": "26 dicembre 2026, ore 18:50",
 "calNote": "In Italia la Serie A è tutta su DAZN, con 3 partite a giornata anche su Sky/NOW (indicate quando già annunciate). Champions League: Sky Sport/NOW, la miglior gara del mercoledì su Prime Video. Coppa Italia: in chiaro su Mediaset (Italia 1 / Canale 5) e Mediaset Infinity. Dalla 20ª giornata orari e canali vengono fissati dalla Lega qualche settimana prima: controlla sempre a ridosso della partita.",
 "alert": "⚠️ Trasferte vietate ai tifosi della Roma fino al 10 marzo 2027 (decisione dell'Osservatorio, fonte Corriere dello Sport).",
-"statsNote": "Aggiornate al 22 dicembre 2026: Serie A dopo 16 giornate, Champions dopo 5 giornate.",
+"statsNote": "Aggiornate al 26 dicembre 2026: Serie A dopo 16 giornate, Champions dopo 5 giornate.",
 "M": [
 ["2027-01-02","18:00","SA",17,"Frosinone",1,"Stadio Olimpico",["DAZN"]],
 ["2027-01-05","18:30","SA",18,"Venezia",0,"Stadio Penzo",["DAZN"]],
@@ -48,15 +48,15 @@
 },
 "SQ": [[99,"Mile Svilar","GK"],[95,"Pierluigi Gollini","GK"],[32,"Devis Vásquez","GK"],[12,"Levente Kilvinger","GK"],[70,"Giorgio De Marzi","GK"],[2,"Devyne Rensch","DF",0,0],[3,"Konstantinos Koulierakis","DF",0,0],[5,"Evan Ndicka","DF",1,0],[20,"Nahuel Molina","DF",0,2],[22,"Mario Hermoso","DF",2,0],[23,"Gianluca Mancini","DF",0,2],[26,"Leonardo Balerdi","DF",2,0],[43,"Wesley","DF",0,5],[77,"Emanuele Lulli","DF",2,2],[87,"Daniele Ghilardi","DF",1,2],[4,"Bryan Cristante","MF",1,1],[7,"Lorenzo Pellegrini","MF",0,0],[15,"Marten de Roon","MF",0,0],[17,"Manu Koné","MF",2,1],[61,"Niccolò Pisilli","MF",3,0],[63,"Alessandro Di Nunzio","MF",0,0],[64,"Valerio Maccaroni","MF",0,0],[86,"Rodrigo Mora","MF",5,1],[9,"Santiago Castro","FW",2,2],[14,"Donyell Malen","FW",14,3],[18,"Matías Soulé","FW",5,3],[21,"Paulo Dybala","FW",0,4],[68,"Antonio Arena","FW",0,0],[72,"Lorenzo Paratici","FW",0,0],[78,"Mandjou Camara","FW",0,0]],
 "N": [
-["ROM", "22 dic, 14:09", "Giudice Sportivo: Soulé e de Roon diffidati", "https://www.ilromanista.eu/news/as-roma/175132/giudice-sportivo-arrivano-le-decisioni-soule-e-de-roon-entrano-in-diffida"],
-["ROM", "22 dic", "Wesley lavora a Trigoria per recuperare", "https://www.ilromanista.eu/news/as-roma/175133/foto-wesley-no-stop-il-brasiliano-lavora-a-trigoria-per-recuperare-lo-scatto-social"],
-["ROM", "22 dic", "Dybala: «Sono felice alla Roma»", "https://www.ilromanista.eu/news/as-roma/175129/dybala-natale-in-argentina-boca-juniors-sono-felice-alla-roma"],
-["FR", "21 dic, 22:05", "Mercato: la Roma pensa a Dest per la fascia", "https://www.forzaroma.info/calciomercato-as-roma/la-roma-pensa-a-dest-per-la-fascia-dallolanda-pronti-25-milioni/"],
-["FR", "21 dic, 20:34", "Luiz Henrique: «Ero vicinissimo alla Roma»", "https://www.forzaroma.info/calciomercato-as-roma/luiz-henrique-sono-stato-vicinissimo-alla-roma-ma-lo-zenit-non-mi-ha-lasciato-andare/"],
-["FR", "21 dic, 18:45", "Lookman, pista complicata per la Roma", "https://www.forzaroma.info/calciomercato-as-roma/la-roma-si-informa-per-lookman-ma-la-pista-resta-complicata-serve-il-si-dellatletico-al-prestito/"],
-["ASR", "21 dic, 09:49", "Primavera, Scala dopo Sassuolo-Roma", "https://www.asroma.com/it/notizie/76411/dichiarazioni-mister-scala-dopo-sassuolo-roma-primavera"],
-["CDS", "21 dic", "Wizz Air, regalo di Natale per i tifosi", "https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/21-153464584/wizz_air_il_regalo_di_natale_per_i_tifosi_della_roma_in_palio_un_esperienza_esclusiva_all_olimpico"],
-["CDS", "21 dic", "Roma stanca, si guarda al mercato di gennaio", "https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/21-153455055/la_roma_stanca_e_chiede_aiuto_al_mercato_due_i_nomi_in_cima_alla_lista_per_gennaio_ma_c_una_sola_speranza"],
-["ASR", "20 dic", "Primavera, Scala presenta Sassuolo-Roma", "https://www.asroma.com/it/notizie/76410/dichiarazioni-scala-pre-sassuolo-roma"]
+["FR","26 dic, 10:24","Scamacca, mezza Serie A in concorrenza con la Roma","https://www.forzaroma.info/calciomercato-as-roma/roma-scamacca-concorrenza-fitta-mezza-serie-a-e-sulle-sue-tracce-greenwood-lo-aspetta-in-turchia/"],
+["FR","26 dic, 09:15","Dorgu, la Roma aspetta le condizioni dello United","https://www.forzaroma.info/calciomercato-as-roma/dorgu-la-roma-aspetta-lo-united-detta-le-condizioni-e-a-manchester-torna-un-ricordo-legato-alla-lazio/"],
+["FR","26 dic, 08:21","Domani la ripresa, Pellegrini verso il rientro","https://www.forzaroma.info/news-as-roma/natale-alle-spalle-gasp-pensa-al-campo-domani-la-ripresa-e-pellegrini-e-non-solo-vede-il-rientro/"],
+["ROM","26 dic","Roma-Frosinone: probabili formazioni e dove vederla","https://www.ilromanista.eu/news/as-roma/175151/roma-frosinone-probabili-formazioni-biglietti-dove-vederla-in-tv-e-streaming"],
+["CDS","26 dic","Countdown Roma: Wesley a tutto gas","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/26-153507440/countdown_roma_wesley_a_tutto_gas"],
+["CDS","26 dic","Pellegrini c'è: ora la rincorsa al Centenario","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/26-153507436/pellegrini_c_ora_la_rincorsa_al_centenario"],
+["ROM","26 dic","Il Natale dei giallorossi, da Malen a Dybala","https://www.ilromanista.eu/news/as-roma/175150/foto-da-malen-a-dybala-i-festeggiamenti-dei-giallorossi-nel-giorno-di-natale"],
+["FR","25 dic, 17:12","Mercato: resta l'idea Udogie, pista Tresoldi","https://www.forzaroma.info/calciomercato-as-roma/la-roma-e-i-possibili-regali-di-natale-per-gasperini-resta-lidea-udogie-pista-tresoldi/"],
+["FR","25 dic, 12:27","Oosterwolde, il Fenerbahçe non vuole cederlo","https://www.forzaroma.info/calciomercato-as-roma/oosterwolde-roma-dalla-turchia-fanno-muro-il-tecnico-del-fenerbahce-non-vuole-cederlo/"],
+["ASR","25 dic, 02:00","Natale 2026: Never Stop Playing","https://www.asroma.com/it/notizie/76394/natale-2026-never-stop-playing"]
 ]
 }
