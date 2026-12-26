@@ -1,0 +1,28 @@
+name: Partita in diretta
+
+# Ogni ora controlla se la Roma sta per giocare. Se sì, segue la partita fino al
+# fischio finale e aggiorna live.json; altrimenti si chiude in pochi secondi.
+on:
+  schedule:
+    - cron: "7 9-21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: partita-in-diretta
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Segui la partita
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 live/live.py

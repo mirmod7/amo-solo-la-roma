@@ -5,8 +5,9 @@
 "use strict";
 
 const REMOTE = "https://mirmod7.github.io/amo-solo-la-roma/data.json";
+const REMOTE_LIVE = "https://mirmod7.github.io/amo-solo-la-roma/live.json";
 const CACHE_KEY = "asr-data";
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.1.0";
 
 const Cap = window.Capacitor;
 const isNative = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
@@ -283,6 +284,7 @@ async function refresh() {
   if (d) apply(d);
   remUI();
   refresh();
+  if (window.Diretta) Diretta.start({ url: REMOTE_LIVE, box: $("livebox"), next: $("tk"), matches: () => M.map(m => ({ d: m.d, h: m.h })) });
   setInterval(() => { if (D) hero(); }, 30000);
   setInterval(refresh, 30 * 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });

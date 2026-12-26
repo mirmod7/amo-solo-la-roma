@@ -24,3 +24,8 @@ GitHub › **Actions** › **Android - crea il file per Google Play** › **Run 
 Segreti richiesti:
 - `ANDROID_KEYSTORE_B64` — la chiave di caricamento di EMME SRL (file `.keystore` in base64)
 - `ANDROID_KEYSTORE_PASSWORD` — la sua password (alias `emme-upload`)
+
+## Partita in diretta
+`.github/workflows/live.yml` controlla ogni ora, dalle 9 alle 21 UTC, se la Roma sta per giocare. In quel caso `live/live.py` segue la partita e aggiorna `live.json`, mostrato da `app/www/live.js` (app e sito). Dati: API-Football. Prova senza rete: `python3 live/test_live.py`.
+
+Segreto richiesto: `APIFOOTBALL_KEY` — la chiave di API-Football (il piano gratuito concede 100 letture al giorno).

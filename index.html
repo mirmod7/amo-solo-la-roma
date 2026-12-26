@@ -117,7 +117,7 @@ body.derbyw .tk{box-shadow:0 0 0 3px var(--or),0 14px 34px rgba(110,26,23,.35)}
 @media(max-width:480px){.tk{grid-template-columns:1fr}.stub{border-left:0;border-top:3px dashed var(--bg);flex-direction:row;gap:10px}}
 </style>
 <section class="wrap next" aria-label="Prossima partita">
-  <div class="tk" id="tk"><div class="main"><div class="lab">Prossima partita</div><h2>Caricamento…</h2></div><div class="stub"></div></div>
+  <div id="livebox" aria-live="polite" hidden></div><div class="tk" id="tk"><div class="main"><div class="lab">Prossima partita</div><h2>Caricamento…</h2></div><div class="stub"></div></div>
 </section>
 
 <section class="wrap" id="after" style="margin-top:18px" hidden>
@@ -307,6 +307,7 @@ body.derbyw .tk{box-shadow:0 0 0 3px var(--or),0 14px 34px rgba(110,26,23,.35)}
   </div>
 </section>
 
+<script src="app/www/live.js"></script>
 <script>
 (async()=>{
 let D;
@@ -390,6 +391,7 @@ function hero(){
   <div class="stub"><div class="big">${big}</div><small>${sm}</small></div>`;
 }
 hero();setInterval(hero,30000);
+if(window.Diretta)Diretta.start({url:"live.json",box:document.getElementById("livebox"),next:tk,matches:()=>M});
 
 const card=(m,open)=>{const t=dt(m);return `<article class="m${m.derby?" derby":""}"><div class="t"><div class="dd">${t.getDate()}</div><div class="wd">${fD(t,{weekday:"short"})}</div>${m.h?`<div class="hh">${m.h}</div>`:`<div class="tbd">orario da definire</div>`}</div>
     <div><div class="vs">${teams(m)}</div><div class="meta">${comp(m)} · ${m.home?"🏟 casa":"trasferta"} · ${m.st}</div><div class="tags">${m.derby?'<span class="chip">Derby</span>':""}${tvs(m)}<a class="cal" href="${gcal(m)}" target="_blank" rel="noopener">Google Calendar</a><button class="cal ics" type="button" data-i="${M.indexOf(m)}" hidden>Calendario Apple</button>${m.home?'<a class="tix" href="https://www.asroma.com/it/biglietti" target="_blank" rel="noopener">🎟 Biglietti</a>':""}</div>${open?sheet(m).replace("<details ","<details open "):sheet(m)}</div></article>`};
