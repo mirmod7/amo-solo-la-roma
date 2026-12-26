@@ -1,1 +1,9 @@
-{"v":1,"phase":"NESSUNA"}
+{
+ "v": 1,
+ "phase": "NESSUNA",
+ "home": "prova",
+ "away": "prova",
+ "hs": 0,
+ "as": 0,
+ "ts": "2026-12-26T18:39:35Z"
+}
