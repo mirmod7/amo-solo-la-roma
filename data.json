@@ -1,6 +1,6 @@
 {
 "version": 1,
-"updated": "28 dicembre 2026, ore 15:11",
+"updated": "28 dicembre 2026, ore 15:16",
 "calNote": "In Italia la Serie A è tutta su DAZN, con 3 partite a giornata anche su Sky/NOW (indicate quando già annunciate). Champions League: Sky Sport/NOW, la miglior gara del mercoledì su Prime Video. Coppa Italia: in chiaro su Mediaset (Italia 1 / Canale 5) e Mediaset Infinity. Dalla 20ª giornata orari e canali vengono fissati dalla Lega qualche settimana prima: controlla sempre a ridosso della partita.",
 "alert": "⚠️ Trasferte vietate ai tifosi della Roma fino al 10 marzo 2027 (decisione dell'Osservatorio, fonte Corriere dello Sport).",
 "statsNote": "Aggiornate al 28 dicembre 2026: Serie A dopo 16 giornate, Champions dopo 5 giornate.",
@@ -48,15 +48,15 @@
 },
 "SQ": [[99,"Mile Svilar","GK"],[95,"Pierluigi Gollini","GK"],[32,"Devis Vásquez","GK"],[12,"Levente Kilvinger","GK"],[70,"Giorgio De Marzi","GK"],[2,"Devyne Rensch","DF",0,0],[3,"Konstantinos Koulierakis","DF",0,0],[5,"Evan Ndicka","DF",1,0],[20,"Nahuel Molina","DF",0,2],[22,"Mario Hermoso","DF",2,0],[23,"Gianluca Mancini","DF",0,2],[26,"Leonardo Balerdi","DF",2,0],[43,"Wesley","DF",0,5],[77,"Emanuele Lulli","DF",2,2],[87,"Daniele Ghilardi","DF",1,2],[4,"Bryan Cristante","MF",1,1],[7,"Lorenzo Pellegrini","MF",0,0],[15,"Marten de Roon","MF",0,0],[17,"Manu Koné","MF",2,1],[61,"Niccolò Pisilli","MF",3,0],[63,"Alessandro Di Nunzio","MF",0,0],[64,"Valerio Maccaroni","MF",0,0],[86,"Rodrigo Mora","MF",5,1],[9,"Santiago Castro","FW",2,2],[14,"Donyell Malen","FW",14,3],[18,"Matías Soulé","FW",5,3],[21,"Paulo Dybala","FW",0,4],[68,"Antonio Arena","FW",0,0],[72,"Lorenzo Paratici","FW",0,0],[78,"Mandjou Camara","FW",0,0]],
 "N": [
+["ROM","28 dic, 14:16","Verso il Frosinone: Pellegrini in gruppo, lavoro specifico per Wesley","https://www.ilromanista.eu/news/trigoria/175169/roma-in-campo-verso-il-frosinone-pellegrini-coi-compagni-lavoro-specifico-per-wesley"],
 ["FR","28 dic, 13:31","Dovbyk in uscita: prima offerta del Valencia","https://www.forzaroma.info/calciomercato-as-roma/dovbyk-in-uscita-arriva-la-prima-offerta-del-valencia-affare-in-prestito-con-diritto/"],
 ["FR","28 dic, 12:44","Ranieri, frecciata a Gasperini","https://www.forzaroma.info/news-as-roma/ranieri-e-la-frecciatina-a-gasp-quando-sai-determinate-cose-a-volte-e-meglio-tacere/"],
 ["FR","28 dic, 12:25","AEK Atene-Roma: biglietti per gli abbonati da domani","https://www.forzaroma.info/notizie-rm/info-biglietti-as-roma/biglietti-aek-atene-roma-da-domani-la-vendita-per-gli-abbonati-tutte-le-info/"],
+["CDS","28 dic, 09:38","Robinio Vaz, dopo l'Hull si cerca una nuova squadra","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/28-153554559/la_roma_e_il_caso_robinio_vaz_dopo_il_flop_all_hull_serve_trovargli_un_altra_squadra"],
 ["FR","28 dic, 09:25","Gasperini prepara il rilancio per il 2027","https://www.forzaroma.info/news-as-roma/gasperini-prepara-il-cambio-rotta-pronto-il-rilancio-nel-2027-un-dato-fa-sognare/"],
-["FR","28 dic, 08:38","Mancini salta il Frosinone, Molina nel mirino del Milan","https://www.forzaroma.info/rassegna-stampa/il-tempo/mancini-rientro-in-salita-col-frosinone-non-ci-sara-e-molina-punta-il-milan/"],
-["ROM","28 dic, 07:00","Trigoria, Gasperini ritrova Pellegrini e Wesley","https://www.ilromanista.eu/news/as-roma/175164/gasp-ritrova-di-nuovo-pellegrini-e-wesley-ieri-la-ripresa-a-trigoria-post-vacanze"],
-["ROM","27 dic, 15:54","Ripresa verso il Frosinone: due rientri parziali in gruppo","https://www.ilromanista.eu/news/as-roma/175163/trigoria-la-ripresa-in-vista-del-frosinone-wesley-e-pellegrini-parzialmente-in-gruppo"],
-["CDS","27 dic","Mancini e Molina si allenano a parte","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/27-153539689/la_roma_si_ritrova_a_trigoria_prova_del_peso_pranzo_e_allenamento_wesley_ok_mancini_e_molina_a_parte"],
-["CDS","27 dic","Mercato: incontro per Gittens, spunta Garnacho","https://www.corrieredellosport.it/news/calcio/calcio-mercato/roma/2026/12/27-153530089/la_roma_incontra_gittens_lagente_in_italia_c_anche_la_pista_garnacho"],
-["ASR","25 dic, 02:00","Natale 2026: Never Stop Playing","https://www.asroma.com/it/notizie/76394/natale-2026-never-stop-playing"]
+["FR","28 dic, 08:38","Mancini verso il forfait col Frosinone, Molina punta il Milan","https://www.forzaroma.info/rassegna-stampa/il-tempo/mancini-rientro-in-salita-col-frosinone-non-ci-sara-e-molina-punta-il-milan/"],
+["CDS","28 dic, 08:27","Gittens più vicino, novità su Garnacho","https://www.corrieredellosport.it/news/calcio/calcio-mercato/roma/2026/12/28-153553590/gittens_e_la_roma_si_avvicinano_la_mossa_di_damico_che_pu_sbloccare_la_trattativa_e_ci_sono_novit_su_garnacho"],
+["ROM","28 dic, 07:30","Dybala e gennaio, uno dei suoi mesi più prolifici","https://www.ilromanista.eu/news/as-roma/175166/un-gennaio-da-paulo"],
+["ASR","28 dic","Le foto dell'allenamento di lunedì a Trigoria","https://www.asroma.com/en/news/76422/gallery-mondays-session"]
 ]
 }
