@@ -1,0 +1,37 @@
+name: iPhone - prepara o invia la versione
+
+on:
+  workflow_dispatch:
+    inputs:
+      azione:
+        type: choice
+        options: [prepara, invia]
+        default: prepara
+        description: "prepara = compila la scheda; invia = manda in revisione ad Apple"
+      version: {description: "Versione (es. 1.1.0)", required: true}
+      build: {description: "Numero di build (es. 32)", required: true}
+      novita: {description: "Testo delle novita'", required: true}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple
+
+jobs:
+  apple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyjwt cryptography
+      - name: App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          NEWS: ${{ inputs.novita }}
+          AZIONE: ${{ inputs.azione }}
+        run: python store/apple.py "$AZIONE"
