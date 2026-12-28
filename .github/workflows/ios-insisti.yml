@@ -1,0 +1,51 @@
+name: iPhone - riprova finché trova un Mac
+
+# Avvia "iPhone - carica su App Store Connect" un tentativo alla volta, finché GitHub assegna un Mac.
+# Si ferma appena la compilazione riesce, oppure se parte davvero ma dà errore.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versione dell'app (es. 1.1.0)"
+        required: true
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: ios-insisti
+
+jobs:
+  insisti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: repos/${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - run: |
+          MACS=(macos-26-intel macos-26 macos-15-intel macos-15)
+          END=$((SECONDS + 19000)); N=0
+          while [ $SECONDS -lt $END ]; do
+            MAC=${MACS[$((N % 4))]}; N=$((N + 1))
+            BEFORE=$(gh api "$R/actions/workflows/ios.yml/runs?per_page=1" --jq '.workflow_runs[0].id')
+            gh api -X POST "$R/actions/workflows/ios.yml/dispatches" -f ref=main -f "inputs[version]=$VERSION" -f "inputs[mac]=$MAC"
+            ID=$BEFORE
+            for _ in $(seq 1 20); do
+              sleep 6; ID=$(gh api "$R/actions/workflows/ios.yml/runs?per_page=1" --jq '.workflow_runs[0].id') || ID=$BEFORE
+              [ "$ID" != "$BEFORE" ] && break
+            done
+            [ "$ID" = "$BEFORE" ] && { echo "::error::Tentativo non avviato"; exit 1; }
+            echo "Tentativo $N su $MAC (esecuzione $ID)"
+            while :; do
+              sleep 30; S=$(gh api "$R/actions/runs/$ID" --jq '.status') || continue
+              [ "$S" = completed ] && break
+            done
+            [ "$(gh api "$R/actions/runs/$ID" --jq '.conclusion')" = success ] && { echo "Riuscito al tentativo $N"; exit 0; }
+            STEPS=$(gh api "$R/actions/runs/$ID/jobs" --jq '.jobs[0].steps | length')
+            [ "$STEPS" -gt 0 ] && { echo "::error::La compilazione è partita ma ha dato errore: esecuzione $ID"; exit 1; }
+            echo "Nessun Mac disponibile, riprovo"; sleep 120
+          done
+          echo "::error::Nessun Mac disponibile dopo $N tentativi"; exit 1
