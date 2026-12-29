@@ -1,6 +1,6 @@
 {
 "version": 1,
-"updated": "29 dicembre 2026, ore 07:14",
+"updated": "29 dicembre 2026, ore 23:49",
 "calNote": "In Italia la Serie A è tutta su DAZN, con 3 partite a giornata anche su Sky/NOW (indicate quando già annunciate). Champions League: Sky Sport/NOW, la miglior gara del mercoledì su Prime Video. Coppa Italia: in chiaro su Mediaset (Italia 1 / Canale 5) e Mediaset Infinity. Dalla 20ª giornata orari e canali vengono fissati dalla Lega qualche settimana prima: controlla sempre a ridosso della partita.",
 "alert": "⚠️ Trasferte vietate ai tifosi della Roma fino al 10 marzo 2027 (decisione dell'Osservatorio, fonte Corriere dello Sport).",
 "statsNote": "Aggiornate al 29 dicembre 2026: Serie A dopo 16 giornate, Champions dopo 5 giornate.",
@@ -12,7 +12,7 @@
 ["2027-01-15","20:45","SA",20,"Atalanta",0,"New Balance Arena, Bergamo",["DAZN"]],
 ["2027-01-19","21:00","UCL",0,"AEK Atene",0,"OPAP Arena, Atene",["Sky Sport","NOW"]],
 ["2027-01-23","20:45","SA",21,"Udinese",1,"Stadio Olimpico",["DAZN","Sky Sport","NOW"]],
-["2027-01-27","21:00","UCL",0,"Lille",1,"Stadio Olimpico",[]],
+["2027-01-27","21:00","UCL",0,"Lille",1,"Stadio Olimpico",["Sky Sport","NOW"]],
 ["2027-01-31","","SA",22,"Monza",0,"U-Power Stadium",["DAZN"]],
 ["2027-02-07","","SA",23,"Torino",1,"Stadio Olimpico",["DAZN"]],
 ["2027-02-14","","SA",24,"Parma",1,"Stadio Olimpico",["DAZN"]],
@@ -48,15 +48,15 @@
 },
 "SQ": [[99,"Mile Svilar","GK"],[95,"Pierluigi Gollini","GK"],[32,"Devis Vásquez","GK"],[12,"Levente Kilvinger","GK"],[70,"Giorgio De Marzi","GK"],[2,"Devyne Rensch","DF",0,0],[3,"Konstantinos Koulierakis","DF",0,0],[5,"Evan Ndicka","DF",1,0],[20,"Nahuel Molina","DF",0,2],[22,"Mario Hermoso","DF",2,0],[23,"Gianluca Mancini","DF",0,2],[26,"Leonardo Balerdi","DF",2,0],[43,"Wesley","DF",0,5],[77,"Emanuele Lulli","DF",2,2],[87,"Daniele Ghilardi","DF",1,2],[4,"Bryan Cristante","MF",1,1],[7,"Lorenzo Pellegrini","MF",0,0],[15,"Marten de Roon","MF",0,0],[17,"Manu Koné","MF",2,1],[61,"Niccolò Pisilli","MF",3,0],[63,"Alessandro Di Nunzio","MF",0,0],[64,"Valerio Maccaroni","MF",0,0],[86,"Rodrigo Mora","MF",5,1],[9,"Santiago Castro","FW",2,2],[14,"Donyell Malen","FW",14,3],[18,"Matías Soulé","FW",5,3],[21,"Paulo Dybala","FW",0,4],[68,"Antonio Arena","FW",0,0],[72,"Lorenzo Paratici","FW",0,0],[78,"Mandjou Camara","FW",0,0]],
 "N": [
-["FR","29 dic, 07:05","Dybala, dopo un 2026 difficile mesi decisivi per restare","https://www.forzaroma.info/news-as-roma/dybala-e-il-2026-da-dimenticare-i-prossimi-mesi-decisivi-per-tenersi-la-roma/"],
-["ROM","29 dic, 06:00","I tifosi, la vera forza della Roma","https://www.ilromanista.eu/news/as-roma/175173/la-forza-della-lupa-e-il-tifo"],
-["ROM","28 dic, 14:16","Verso il Frosinone: Pellegrini in gruppo, lavoro specifico per Wesley","https://www.ilromanista.eu/news/trigoria/175169/roma-in-campo-verso-il-frosinone-pellegrini-coi-compagni-lavoro-specifico-per-wesley"],
-["FR","28 dic, 13:31","Dovbyk in uscita: prima offerta del Valencia","https://www.forzaroma.info/calciomercato-as-roma/dovbyk-in-uscita-arriva-la-prima-offerta-del-valencia-affare-in-prestito-con-diritto/"],
-["FR","28 dic, 12:44","Ranieri, frecciata a Gasperini","https://www.forzaroma.info/news-as-roma/ranieri-e-la-frecciatina-a-gasp-quando-sai-determinate-cose-a-volte-e-meglio-tacere/"],
-["FR","28 dic, 12:25","AEK Atene-Roma: biglietti per gli abbonati da domani","https://www.forzaroma.info/notizie-rm/info-biglietti-as-roma/biglietti-aek-atene-roma-da-domani-la-vendita-per-gli-abbonati-tutte-le-info/"],
-["CDS","28 dic, 09:38","Robinio Vaz, dopo l'Hull si cerca una nuova squadra","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/28-153554559/la_roma_e_il_caso_robinio_vaz_dopo_il_flop_all_hull_serve_trovargli_un_altra_squadra"],
-["FR","28 dic, 09:25","Gasperini prepara il rilancio per il 2027","https://www.forzaroma.info/news-as-roma/gasperini-prepara-il-cambio-rotta-pronto-il-rilancio-nel-2027-un-dato-fa-sognare/"],
-["CDS","28 dic","Malen e Svilar premiati a Trigoria","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/28-153558462/premi_manlio_scopigno_e_felice_pulici_consegnati_a_trigoria_i_riconoscimenti_a_donyell_malen_e_mile_svilar"],
-["ASR","28 dic","Le foto dell'allenamento di lunedì a Trigoria","https://www.asroma.com/en/news/76422/gallery-mondays-session"]
+["ROM","29 dic, 21:09","Soulé saluta il 2026: «Un anno pieno di bei momenti»","https://www.ilromanista.eu/news/as-roma/175190/video-soule-saluta-il-2026-un-anno-pieno-di-bei-momenti-e-insegnamenti"],
+["ROM","29 dic, 20:16","Oosterwolde fuori dalla lista del Fenerbahçe: parla il tecnico","https://www.ilromanista.eu/news/calciomercato/175187/oosterwolde-in-uscita-dal-fenerbahce-parla-il-tecnico-non-rientra-nei-14-stranieri"],
+["ROM","29 dic, 14:00","Allenamento al mattino a Trigoria: Wesley parzialmente in gruppo","https://www.ilromanista.eu/news/trigoria/175183/allenamento-mattutino-a-trigoria-parziale-in-gruppo-con-lavoro-specifico-per-wesley"],
+["FR","29 dic, 13:37","Roma-Frosinone, arbitra Fabbri: Aureliano al Var","https://www.forzaroma.info/news-as-roma/roma-frosinone-arbitra-fabbri-lultimo-precedente-e-lo-0-0-col-como-e-il-rosso-a-malen-aureliano-al-var/"],
+["ROM","29 dic, 12:46","Dovbyk-Valencia, dalla Spagna: c'è l'accordo col giocatore","https://www.ilromanista.eu/news/calciomercato/175180/dovbyk-valencia-ce-laccordo-le-ultime-dalla-spagna"],
+["CDS","29 dic, 08:42","El Aynaoui, Dovbyk e Robinio Vaz: un tesoretto dai prestiti","https://www.corrieredellosport.it/news/calcio/calcio-mercato/roma/2026/12/29-153567624/el_aynaoui_dovbyk_e_robinio_vaz_le_cifre_dei_prestiti_sono_un_vero_tesoretto_per_la_roma"],
+["CDS","29 dic, 08:41","Dybala e Pellegrini in scadenza nell'anno del Centenario","https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/12/29-153567324/dybala_e_pellegrini_sono_gi_in_scadenza_lanno_del_centenario_della_roma_nel_2027_per_tornare_finalmente_al_top"],
+["CDS","29 dic, 08:38","Mercato: Chiesa torna nella lista della Roma, Gittens il preferito","https://www.corrieredellosport.it/news/calcio/calcio-mercato/roma/2026/12/29-153567329/federico_chiesa_ancora_nel_mirino_della_roma_insieme_a_gittens_le_strategie_di_mercato_di_damico_e_gasperini"],
+["FR","29 dic, 07:24","Hermoso verso il rinnovo, ma in dubbio per il Frosinone","https://www.forzaroma.info/rassegna-stampa/il-tempo/hermoso-la-firma-e-vicina-ma-e-in-dubbio-per-il-frosinone-per-problemi-muscolari/"],
+["ASR","29 dic","Venezia-Roma: le info sui biglietti del settore ospiti","https://www.asroma.com/it/notizie/76425/venezia-roma-le-info-per-i-biglietti-del-settore-ospiti-del-penzo"]
 ]
 }
