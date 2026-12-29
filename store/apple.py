@@ -1,4 +1,4 @@
-"""Prepara o invia una versione su App Store Connect. Uso: apple.py prepara|invia
+"""Prepara o invia una versione su App Store Connect. Uso: apple.py stato|prepara|invia
 I registri di questo repository sono pubblici: non stampare chiavi ne' dati di contatto."""
 import json, os, re, sys, time, urllib.error, urllib.request
 import jwt
@@ -31,6 +31,8 @@ def call(method, path, data=None):
 versions = call("GET", f"apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=10")["data"]
 for v in versions:
     print("versione", v["attributes"]["versionString"], v["attributes"].get("appVersionState") or v["attributes"].get("appStoreState"))
+if sys.argv[1] == "stato":
+    sys.exit(0)
 ver = next((v for v in versions if v["attributes"]["versionString"] == VERSION), None)
 builds = call("GET", f"builds?filter[app]={APP}&filter[version]={BUILD}&filter[preReleaseVersion.version]={VERSION}&limit=2")["data"]
 if len(builds) != 1 or builds[0]["attributes"]["processingState"] != "VALID":

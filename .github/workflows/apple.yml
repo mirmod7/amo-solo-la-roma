@@ -5,9 +5,9 @@ on:
     inputs:
       azione:
         type: choice
-        options: [prepara, invia]
-        default: prepara
-        description: "prepara = compila la scheda; invia = manda in revisione ad Apple"
+        options: [stato, prepara, invia]
+        default: stato
+        description: "stato = legge soltanto; prepara = compila la scheda; invia = manda in revisione ad Apple"
       version: {description: "Versione (es. 1.1.0)", required: true}
       build: {description: "Numero di build (es. 32)", required: true}
       novita: {description: "Testo delle novita'", required: true}
