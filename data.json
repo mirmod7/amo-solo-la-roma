@@ -1,9 +1,9 @@
 {
 "version": 1,
-"updated": "31 dicembre 2026, ore 23:49",
+"updated": "1 gennaio 2027, ore 23:48",
 "calNote": "In Italia la Serie A è tutta su DAZN, con 3 partite a giornata anche su Sky/NOW (indicate quando già annunciate). Champions League: Sky Sport/NOW, la miglior gara del mercoledì su Prime Video. Coppa Italia: in chiaro su Mediaset (Italia 1 / Canale 5) e Mediaset Infinity. Dalla 20ª giornata orari e canali vengono fissati dalla Lega qualche settimana prima: controlla sempre a ridosso della partita.",
 "alert": "⚠️ Trasferte vietate ai tifosi della Roma fino al 10 marzo 2027 (decisione dell'Osservatorio, fonte Corriere dello Sport).",
-"statsNote": "Aggiornate al 31 dicembre 2026: Serie A dopo 16 giornate, Champions dopo 5 giornate.",
+"statsNote": "Aggiornate al 1 gennaio 2027: Serie A dopo 16 giornate, Champions dopo 5 giornate.",
 "M": [
 ["2027-01-02","18:00","SA",17,"Frosinone",1,"Stadio Olimpico",["DAZN"]],
 ["2027-01-05","18:30","SA",18,"Venezia",0,"Stadio Penzo",["DAZN","Sky Sport","NOW"]],
@@ -48,15 +48,15 @@
 },
 "SQ": [[99,"Mile Svilar","GK"],[95,"Pierluigi Gollini","GK"],[32,"Devis Vásquez","GK"],[12,"Levente Kilvinger","GK"],[70,"Giorgio De Marzi","GK"],[2,"Devyne Rensch","DF",0,0],[3,"Konstantinos Koulierakis","DF",0,0],[5,"Evan Ndicka","DF",1,0],[20,"Nahuel Molina","DF",0,2],[22,"Mario Hermoso","DF",2,0],[23,"Gianluca Mancini","DF",0,2],[26,"Leonardo Balerdi","DF",2,0],[43,"Wesley","DF",0,5],[77,"Emanuele Lulli","DF",2,2],[87,"Daniele Ghilardi","DF",1,2],[4,"Bryan Cristante","MF",1,1],[7,"Lorenzo Pellegrini","MF",0,0],[15,"Marten de Roon","MF",0,0],[17,"Manu Koné","MF",2,1],[61,"Niccolò Pisilli","MF",3,0],[63,"Alessandro Di Nunzio","MF",0,0],[64,"Valerio Maccaroni","MF",0,0],[86,"Rodrigo Mora","MF",5,1],[9,"Santiago Castro","FW",2,2],[14,"Donyell Malen","FW",14,3],[18,"Matías Soulé","FW",5,3],[21,"Paulo Dybala","FW",0,4],[68,"Antonio Arena","FW",0,0],[72,"Lorenzo Paratici","FW",0,0],[78,"Mandjou Camara","FW",0,0]],
 "N": [
-["FR","31 dic, 15:34","I consigli di Ronaldo a Garnacho sul recupero. E Smalling può aiutare","https://www.forzaroma.info/news-as-roma/mangia-recupera-riposa-i-consigli-di-ronaldo-a-garnacho-ora-tocca-a-gasp-e-smalling-puo-aiutare/"],
-["FR","31 dic, 14:28","Wesley e Pellegrini pronti per il Frosinone, Hermoso punta il Venezia","https://www.forzaroma.info/news-as-roma/wesley-corre-verso-il-frosinone-pellegrini-anche-due-rinforzi-per-gasp-ma-linfermeria-non-e-ancora-vuota/"],
-["FR","31 dic, 13:50","Friedkin è il secondo patron più ricco della Serie A","https://www.forzaroma.info/news-as-roma/gasp-aspetta-rinforzi-friedkin-conta-i-miliardi-il-patron-della-roma-e-il-secondo-piu-ricco-ditalia/"],
-["FR","31 dic, 13:18","Malen, intesa con la Roma per il rinnovo con adeguamento","https://www.forzaroma.info/news-as-roma/malen-non-si-tocca-la-roma-blinda-il-suo-bomber-intesa-raggiunta-per-il-rinnovo/"],
-["FR","31 dic, 12:47","Un francobollo per il centenario della Roma: uscirà il 22 luglio 2027","https://www.forzaroma.info/news-as-roma/roma-un-francobollo-per-il-centenario-lemissione-e-in-calendario-il-22-luglio-2027/"],
-["ROM","31 dic, 12:27","I più presenti del 2026: la certezza Cristante e la crescita di Soulé","https://www.ilromanista.eu/news/as-roma/175206/top-5-i-piu-presenti-del-2026-certezza-cristante-evoluzione-soule"],
-["FR","31 dic, 12:22","Garnacho, la Roma accelera: contatti diretti e l'assist del Chelsea","https://www.forzaroma.info/calciomercato-as-roma/mercato-roma-accelerata-garnacho-contatti-diretti-e-lassist-del-chelsea-due-club-piu-defilati/"],
-["FR","31 dic, 11:56","Dovbyk verso il Valencia: prestito oneroso con diritto di riscatto","https://www.forzaroma.info/calciomercato-as-roma/dovbyk-fatta-per-il-passaggio-al-valencia-prestito-oneroso-con-diritto-di-riscatto-le-cifre/"],
-["ROM","31 dic, 10:55","Anniversary Kit senza sponsor: l'annuncio della Roma in video","https://www.ilromanista.eu/news/as-roma/175203/video-anniversary-kit-la-roma-annuncia-niente-eurobet-spazio-ai-nostri-colori"],
-["CDS","31 dic, 10:30","Garnacho, Gittens, Chiesa e Kevin: il punto sul mercato della Roma","https://www.corrieredellosport.it/news/calcio/calcio-mercato/roma/2026/12/31-153605033/garnacho_gittens_chiesa_e_kevin_tutta_la_verit_sul_mercato_complicato_della_roma"]
+["CDS","1 gen, 21:03","Garnacho, like social al disegno che lo ritrae con Malen e Soulé","https://www.corrieredellosport.it/news/calcio/calcio-mercato/roma/2027/01/01-153618213/garnacho_esce_allo_scoperto_il_like_al_fotomontaggio_con_malen_e_soul"],
+["FR","1 gen, 20:23","Roma giovane con Gasperini: tra le big solo Como e Milan la battono","https://www.forzaroma.info/news-as-roma/roma-la-linea-verde-di-gasperini-solo-como-e-milan-piu-giovani-tra-le-big-la-classifica/"],
+["FR","1 gen, 16:31","Garnacho vuole la Roma: i contatti proseguono","https://www.forzaroma.info/calciomercato-as-roma/garnacho-tanta-voglia-di-roma-contatti-continui-e-spunta-anche-lindizio-social/"],
+["FR","1 gen, 15:29","Chiesa può lasciare il Liverpool, ma la Roma non è interessata","https://www.forzaroma.info/news-as-roma/iraola-apre-alladdio-di-chiesa-vuole-giocare-ma-la-roma-non-e-interessata/"],
+["FR","1 gen, 14:29","Roma-Frosinone: dove vederla in tv e in streaming","https://www.forzaroma.info/partite/dove-vedere-la-partita/dove-vedere-roma-frosinone-in-tv-e-live-streaming/"],
+["FR","1 gen, 13:44","Mercato di gennaio e paletti Uefa: cosa può fare la Roma","https://www.forzaroma.info/news-as-roma/mercato-la-uefa-osserva-la-roma-a-gennaio-cosa-puo-fare-e-cosa-rischia-davvero/"],
+["ROM","1 gen, 12:42","Roma-Frosinone, cambio d'arbitro: Ayroldi sostituisce Fabbri","https://www.ilromanista.eu/news/as-roma/175215/roma-frosinone-cambia-larbitro-ayroldi-al-posto-di-fabbri"],
+["ROM","1 gen, 12:41","Robinio Vaz, caso all'Hull City: per il tecnico «è sparito»","https://www.ilromanista.eu/news/calciomercato/175214/hull-city-robinio-vaz-e-un-caso-lallenatore-e-sparito"],
+["FR","1 gen, 12:31","Lucas Moraes alla Roma? Papà Artur: «Sarebbe un sogno»","https://www.forzaroma.info/news-as-roma/lucas-moraes-nel-futuro-della-roma-papa-artur-non-si-nasconde-e-confessa-a-fr-sarebbe-un-sogno/"],
+["FR","1 gen, 11:53","Ecco la maglia del centenario: in vendita dal 2 gennaio","https://www.forzaroma.info/news-as-roma/roma-ecco-la-maglia-celebrativa-del-centenario-e-in-vendita-da-domani-lo-spot-con-giallini/"]
 ]
 }
