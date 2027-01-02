@@ -6,12 +6,19 @@
  "home": "Roma",
  "away": "Frosinone",
  "hs": 0,
- "as": 0,
+ "as": 1,
  "phase": "1T",
- "min": 19,
- "goals": [],
+ "min": 25,
+ "goals": [
+  [
+   "23",
+   "Antonio Raimondo",
+   "Frosinone",
+   ""
+  ]
+ ],
  "reds": [],
  "ht": null,
  "ft": null,
- "ts": "2027-01-02T17:20:10Z"
+ "ts": "2027-01-02T17:26:13Z"
 }
