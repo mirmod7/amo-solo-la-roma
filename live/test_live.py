@@ -72,4 +72,6 @@ assert "Passa Frosinone" in L.story(l, None, True); print(" ", L.story(l, None, 
 # scelta della partita
 d = {"M": [["2027-01-02", "18:00", "SA", 17, "Frosinone", 1], ["2027-01-31", "", "SA", 22, "Monza", 0]]}
 assert L.current_match(d, KO - dt.timedelta(minutes=70)) and not L.current_match(d, KO - dt.timedelta(hours=3))
+L.SQUAD[:] = ["Matías Soulé", "Daniele Ghilardi"]
+assert L.spell("M. Soule", True) == "Matías Soulé" and L.spell("Soule", False) == "Soule" and L.spell("K", True) == "K"
 print("TUTTO OK")

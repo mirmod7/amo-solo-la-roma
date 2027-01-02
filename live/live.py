@@ -14,6 +14,7 @@ import json
 import os
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -74,6 +75,22 @@ def pick(fixtures, league):
 
 
 # ---------- marcatori ----------
+SQUAD = []                                   # nomi della rosa, con gli accenti giusti (da data.json)
+
+
+def plain(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c)).lower()
+
+
+def spell(name, roma):
+    """Il nome come scritto nella rosa, se il cognome indica un solo giocatore della Roma."""
+    if not roma:
+        return name
+    last = plain(name).split()[-1]
+    hit = [q for q in SQUAD if plain(q).split()[-1] == last]
+    return hit[0] if len(hit) == 1 else name
+
+
 def scorers(f, opp):
     """Marcatori [minuto, nome, squadra, nota], oppure None se non tornano col punteggio."""
     hid = f["teams"]["home"]["id"]
@@ -102,12 +119,14 @@ def scorers(f, opp):
         x = e["time"].get("extra")
         mm = f"{e['time']['elapsed']}+{x}" if x else str(e["time"]["elapsed"])
         note = {"Own Goal": "autogol", "Penalty": "rig."}.get(e["detail"], "")
-        out.append([mm, name, "Roma" if h == (hid == ROMA) else opp, note])
+        roma = h == (hid == ROMA)
+        # in un autogol a favore della Roma il nome e' di un avversario, e viceversa
+        out.append([mm, spell(name, roma != (note == "autogol")), "Roma" if roma else opp, note])
     return out
 
 
 def reds(f, opp):
-    return [[str(e["time"]["elapsed"]), e["player"]["name"], "Roma" if e["team"]["id"] == ROMA else opp]
+    return [[str(e["time"]["elapsed"]), spell(e["player"]["name"], e["team"]["id"] == ROMA), "Roma" if e["team"]["id"] == ROMA else opp]
             for e in f.get("events") or []
             if e["type"] == "Card" and e.get("detail") in ("Red Card", "Second Yellow card")
             and (e.get("player") or {}).get("name")]
@@ -300,6 +319,7 @@ def run(match, api, pub, old=None, sleep=time.sleep, now=lambda: dt.datetime.now
 def main():
     with open(os.path.join(os.path.dirname(__file__), "..", "data.json"), encoding="utf-8") as fh:
         data = json.load(fh)
+    SQUAD.extend(p[1] for p in data.get("SQ", []))
     match = current_match(data, dt.datetime.now(TZ))
     if not match:
         return log("Nessuna partita della Roma adesso")
