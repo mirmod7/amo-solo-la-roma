@@ -8,10 +8,23 @@
  "hs": 1,
  "as": 1,
  "phase": "2T",
- "min": 48,
- "goals": null,
+ "min": 50,
+ "goals": [
+  [
+   "23",
+   "Antonio Raimondo",
+   "Frosinone",
+   ""
+  ],
+  [
+   "48",
+   "Matias Soule",
+   "Roma",
+   ""
+  ]
+ ],
  "reds": [],
  "ht": "All'intervallo è 0-1: Roma sotto. La Roma tiene di più il pallone: possesso al 60%. Tiri: Roma 6, Frosinone 7 (in porta 2 a 3). Angoli: 3 a 1.",
  "ft": null,
- "ts": "2027-01-02T18:08:32Z"
+ "ts": "2027-01-02T18:10:05Z"
 }
