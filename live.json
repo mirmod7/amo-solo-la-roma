@@ -1,9 +1,17 @@
 {
  "v": 1,
- "phase": "NESSUNA",
- "home": "prova",
- "away": "prova",
+ "d": "2027-01-02",
+ "h": "18:00",
+ "c": "SA",
+ "home": "Roma",
+ "away": "Frosinone",
  "hs": 0,
  "as": 0,
- "ts": "2026-12-26T18:39:35Z"
+ "phase": "PRE",
+ "min": null,
+ "goals": null,
+ "reds": [],
+ "ht": null,
+ "ft": null,
+ "ts": "2027-01-02T17:00:30Z"
 }
