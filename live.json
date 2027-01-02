@@ -5,10 +5,10 @@
  "c": "SA",
  "home": "Roma",
  "away": "Frosinone",
- "hs": 1,
+ "hs": 2,
  "as": 1,
  "phase": "2T",
- "min": 50,
+ "min": 53,
  "goals": [
   [
    "23",
@@ -21,10 +21,16 @@
    "Matias Soule",
    "Roma",
    ""
+  ],
+  [
+   "52",
+   "Daniele Ghilardi",
+   "Roma",
+   ""
   ]
  ],
  "reds": [],
  "ht": "All'intervallo è 0-1: Roma sotto. La Roma tiene di più il pallone: possesso al 60%. Tiri: Roma 6, Frosinone 7 (in porta 2 a 3). Angoli: 3 a 1.",
  "ft": null,
- "ts": "2027-01-02T18:10:05Z"
+ "ts": "2027-01-02T18:13:07Z"
 }
