@@ -7,11 +7,11 @@
  "away": "Frosinone",
  "hs": 0,
  "as": 0,
- "phase": "PRE",
- "min": null,
- "goals": null,
+ "phase": "1T",
+ "min": 1,
+ "goals": [],
  "reds": [],
  "ht": null,
  "ft": null,
- "ts": "2027-01-02T17:00:30Z"
+ "ts": "2027-01-02T17:02:03Z"
 }
